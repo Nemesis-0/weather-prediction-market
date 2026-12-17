@@ -4,14 +4,14 @@
   "scope": "Public research documentation revision; migration ledger is a reviewer-neutral public derivative, retaining historical hashes and editorial lineage. No scientific result or original frozen protocol identity is rewritten.",
   "updated_files": {
     "DATA_POLICY.md": {
-      "current_bytes": 4111,
-      "current_sha256": "3023f05f8d9a76d9bdab60922ee24dcfe3d9b4018728edc10118c9cc16b7ec4c",
+      "current_bytes": 4397,
+      "current_sha256": "9121bc336f8aa6dec6061197f9abf289c8056a0ef2d11d77b5bcad985c7baeb2",
       "migration_bytes": 3887,
       "migration_sha256": "5ef7312f95e868cc024e9e075ffdfb743e7e4f703a1637e41349a1451cc74624"
     },
     "README.md": {
-      "current_bytes": 15154,
-      "current_sha256": "0424dcccf414d70f66c94f9b31676a4822d66dd4c189bdb5c4d331610e9b5b4b",
+      "current_bytes": 3680,
+      "current_sha256": "679182fe2ebe963c8dc46b067e6f2e9bda1381157d94d75c4d29c3427e1dde97",
       "migration_bytes": 2739,
       "migration_sha256": "b4e03ffcb4e6cfd1f3b14e1567d65aabc2069f68653d9391886376d779b836d3"
     },
@@ -34,20 +34,20 @@
       "migration_sha256": "076e7c99f93e025082db144cf855a3d643093b7b926050e4ab5b1a46abf39895"
     },
     "research/v1/README.md": {
-      "current_bytes": 6155,
-      "current_sha256": "f8c5c26b75f492c761a2319aedc04a3584f75dc994831611e4b95843bbd710ed",
+      "current_bytes": 5933,
+      "current_sha256": "69fdbf63ccf4806d03ec55b42336a5995c200ccab7908849360e0076dcc4bc14",
       "migration_bytes": 720,
       "migration_sha256": "f9dde43d812ca5598e5b3fe88c6435e6994059d0f770b86797685ad72ce3f1c1"
     },
     "research/v2/README.md": {
-      "current_bytes": 6043,
-      "current_sha256": "687cffe0c5ec921ff1e069957c1133fb2f5fea3e04d5d18c90d3d42b5fee2ef1",
+      "current_bytes": 5728,
+      "current_sha256": "1d9357ccb6ae3266677b55a992c7b2afb5c4843e12435192f04a00cf42aa8eb0",
       "migration_bytes": 709,
       "migration_sha256": "8a8bfd96c8e237ad4f9bc94d1a67b3bd1abb478bdd31cfdcf89feda9694d4956"
     },
     "research/v3/README.md": {
-      "current_bytes": 8299,
-      "current_sha256": "98031ef3b590baf5659f9dc9cc51239a5c95d8b8c197789dcb70f86fc37a3c12",
+      "current_bytes": 7733,
+      "current_sha256": "50dca72ba85921f094eb960d521f5d2d6ae1ca51e1d209b68c273f85487e8db9",
       "migration_bytes": 992,
       "migration_sha256": "feb121fa3947a3564ebc416e725105250e046805d6a1472a4d4fb509001dcc83"
     }
