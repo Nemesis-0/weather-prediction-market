@@ -1,4 +1,4 @@
-# Weather Forecasts and Prediction Markets
+# Weather Information and Prediction-Market Efficiency
 
 **Do public weather forecasts improve predictions of daily maximum temperatures beyond market prices? How do prices respond to forecast revisions?**
 
