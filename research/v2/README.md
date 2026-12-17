@@ -1,4 +1,4 @@
-# V2 — Do public forecast revisions predict market repricing?
+# V2 — Market Responses to Forecast Revisions
 
 Historical Kalshi prices and NOAA/NBM forecast revisions · [Final study report](results/final/V2_FINAL_CLOSURE.md)
 
@@ -6,7 +6,7 @@ Historical Kalshi prices and NOAA/NBM forecast revisions · [Final study report]
 
 When NOAA published a revised forecast, did market prices move toward the temperature outcomes that the revision made more likely?
 
-I measured how closely changes in the six market probabilities aligned with changes in forecast probabilities. These estimates describe associations. Hourly observations cannot identify the precise response time or establish causality.
+The analysis measured how closely changes in the six market probabilities aligned with changes in forecast probabilities. These estimates describe associations. Hourly observations cannot identify the precise response time or establish causality.
 
 ## Historical reconstruction
 

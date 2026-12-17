@@ -1,4 +1,4 @@
-# V1 — Does static weather information improve market probabilities?
+# V1 — Weather Forecasts and Market Probabilities
 
 Historical Kalshi markets for daily high temperatures · [Final study report](results/final/V1_FINAL_CLOSURE.md)
 

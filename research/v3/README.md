@@ -1,4 +1,4 @@
-# V3 — Observed temperatures and ForecastEx contract prices
+# V3 — Temperature Observations and Contract Prices
 
 Study 1 ended before confirmatory data collection. Study 2 examined how temperatures already observed at the settlement station affected quoted opportunities.
 
@@ -6,7 +6,7 @@ Study 1 ended before confirmatory data collection. Study 2 examined how temperat
 
 ## Research question
 
-The first two studies used historical prices. For V3, I collected quotes prospectively and examined the conditions under which a trader could act on them.
+The first two studies used historical prices. V3 examined whether traders could act on quotes collected prospectively.
 
 > After accounting for fees and contract rules, do quoted prices still look favorable given the temperatures already observed at the time of each quote?
 
@@ -66,7 +66,7 @@ The first admissible economic screen contained:
 
 The model omitted the highest temperature already reported that day by the settlement source. For example, the station had recorded 79°F before a quote on whether the high would exceed 78°F. This check ruled out **76 of 78** apparent positive margins. The largest remaining margin was approximately **$0.001624 per contract**.
 
-I applied this diagnostic to the same quotes that prompted the investigation. The two remaining observations provide no independent test of profitability.
+The diagnostic used the same quotes that prompted the investigation. The two remaining observations provide no independent test of profitability.
 
 [Study 2 report](docs/study2_closure.md) · [M0 and evaluation code](code/study2/) · [Historical-data limitations](docs/study2_historical_backfill_contract.md)
 

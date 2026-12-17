@@ -1,18 +1,18 @@
-# Weather Forecast Information and Prediction-Market Efficiency
+# Weather Forecasts and Prediction Markets
 
-**Do public weather forecasts improve predictions of daily high temperatures beyond what market prices already tell us? How do prices respond when forecasts change?**
+**Do public weather forecasts improve predictions of daily maximum temperatures beyond market prices? How do prices respond to forecast revisions?**
 
-I studied these questions using forecasts from NOAA’s National Blend of Models (NBM) and historical Kalshi prices for New York City, Chicago, and Denver. A separate study used ForecastEx quotes collected through Interactive Brokers to check how temperatures already observed at the settlement station affected apparent trading opportunities.
+This study combines forecasts from NOAA’s National Blend of Models (NBM) with historical Kalshi prices for New York City, Chicago, and Denver. A separate analysis examines how temperatures already observed at the settlement station affect apparent pricing discrepancies in ForecastEx quotes collected through Interactive Brokers.
 
 ## Key findings
 
 - **Forecast accuracy.** Across 46 dates, 828 contracts represented 138 city-days, each with six possible outcomes. On the 15 evaluation dates, adding NBM information to the market-only model increased mean log loss by 0.0144 (95% block bootstrap CI −0.0376 to +0.0863). The sample showed no reliable improvement.
-- **Forecast revisions.** Among 179 eligible revisions, prices in the later observation window showed no clear tendency to move in the direction implied by the new forecast (β = −0.0281, 95% block bootstrap CI −0.0728 to +0.0336). Hourly prices limit how precisely we can measure response times.
+- **Forecast revisions.** Among 179 eligible revisions, prices in the later observation window showed no clear tendency to move in the direction implied by the new forecast (β = −0.0281, 95% block bootstrap CI −0.0728 to +0.0336). Hourly prices limit the precision of response time estimates.
 - **Observed temperatures.** Of 78 ForecastEx quote observations with apparent positive margins after costs, 76 involved thresholds the settlement source had already recorded as exceeded. The remaining two observations provided no evidence of realized profit.
 
 ## Which forecast was available at the decision time?
 
-A forecast’s model cycle can precede its public release. I checked the publication timestamps for all 138 city-days and found four cases in which the selected forecast was unavailable at 10 a.m. local time. I replaced those inputs with the latest eligible releases and recomputed the evaluation. The estimates above reflect this retrospective correction.
+A forecast’s model cycle can precede its public release. An audit of publication times across 138 city-days identified four forecasts unavailable at 10 a.m. local time. The revised analysis used the latest eligible forecasts for those four cases. The estimates above reflect this retrospective correction.
 
 [Publication-time audit](research/v1/results/audits/v1_noaa_publication_timing_census.csv) · [Four corrected inputs](research/v1/results/audits/v1_weather_timing_correction_rows.csv)
 
