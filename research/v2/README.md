@@ -1,12 +1,12 @@
 # V2 — Do public forecast revisions predict market repricing?
 
-**Study status:** CLOSED · **Setting:** historical Kalshi weather-market reactions to NOAA/NBM revisions · **Canonical record:** [V2 Final Closure](results/final/V2_FINAL_CLOSURE.md)
+Historical Kalshi prices and NOAA/NBM forecast revisions · [Final study report](results/final/V2_FINAL_CLOSURE.md)
 
 ## Question and contribution
 
-V1 did not establish reliable incremental value for a static morning weather proxy. V2 asks a **different** question: **are newly published forecast revisions followed by systematic market-price movements in the direction of the revision?**
+When NOAA published a revised forecast, did market prices move toward the temperature outcomes that the revision made more likely?
 
-The object of inference is a **directional association** between *a predefined weather-proxy revision vector* and *a later observed market-probability change*. It is not a causal measurement of market efficiency or proof of an executable strategy.
+I measured how closely changes in the six market probabilities aligned with changes in forecast probabilities. These estimates describe associations. Hourly observations cannot identify the precise response time or establish causality.
 
 ## Historical reconstruction
 
@@ -74,13 +74,13 @@ The scientifically accurate phrase is **later-window post-publication directiona
 
 ## Final conclusion
 
-The historical sample did not support a reliable first-window or later-window directional association from the frozen forecast-revision proxy. The hypothesis was **closed rather than re-specified to search favorable cities, cycles, windows or trading thresholds**. V2 did not proceed to a post-hoc historical trading strategy.
+The confidence intervals for both observation windows included zero. The 179 later-window events occurred on 45 dates. The bootstrap retained all 46 calendar dates to preserve the spacing between observations.
 
 ## Research artifacts
 
 | Resource | Location |
 |:--|:--|
-| Final scientific interpretation | [Canonical V2 closure](results/final/V2_FINAL_CLOSURE.md) |
+| Final scientific interpretation | [Final study report](results/final/V2_FINAL_CLOSURE.md) |
 | Conceptual hypothesis | [Hypothesis design](docs/v2_hypothesis_design.md) |
 | Data/timing feasibility | [Feasibility protocol](docs/v2_feasibility_protocol.md) · [Feasibility results](results/feasibility/) |
 | H2.1 test | [Market reaction protocol](docs/v2_market_reaction_protocol.md) · [Results](results/market_reaction/) |

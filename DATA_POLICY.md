@@ -42,3 +42,7 @@ Local `.venv/`, `data/`, `runtime/`, `local_artifacts/` and similar working dire
 The project does not publish credentials, tokens, account or financial identifiers, tax or identity records, or residential addresses. The public code and schemas support auditability without disclosing these private runtime materials.
 
 The [original scientific research protocols](research/shared/docs/research_protocol.md) and [version-specific conclusions](research/README.md) remain the authority for each historical experiment's scope. Subsequent versions must label new hypotheses and data as new work rather than retroactively changing a closed result.
+
+## Internal research review
+
+In the archived study records, “Independent Review,” “gates,” and “checkpoints” refer to internal checks of methods and implementation. The studies did not undergo formal external peer review. The labels do not imply institutional endorsement.

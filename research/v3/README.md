@@ -1,14 +1,14 @@
-# V3 — Prospective settlement-aware and executable market mechanisms
+# V3 — Observed temperatures and ForecastEx contract prices
 
-**Research state:** weather-focused foreground program CLOSED/RETIRED · Study 1 **deferred before confirmatory collection** · Study 2 observation-only M0 route **closed** · **No demonstrated executable alpha**.
+Study 1 ended before confirmatory data collection. Study 2 examined how temperatures already observed at the settlement station affected quoted opportunities.
 
-**Canonical interpretation:** [Weather Prediction-Market Alpha Domain Closure (2026-10-08)](docs/weather_alpha_domain_closure_20261008.md)
+[Summary of the weather studies, October 8, 2026](docs/weather_alpha_domain_closure_20261008.md)
 
-## Why V3 was different
+## Research question
 
-V1 tested incremental probability prediction; V2 tested historical direction of information assimilation. Neither established a reliable positive effect. V3 therefore asked a more stringent question:
+The first two studies used historical prices. For V3, I collected quotes prospectively and examined the conditions under which a trader could act on them.
 
-> Can a contract-level signal derived from **prospectively observed market and settlement information** survive exact rule interpretation, simultaneous executable-quote checks, timing uncertainty, fees, and conservative economic screening?
+> After accounting for fees and contract rules, do quoted prices still look favorable given the temperatures already observed at the time of each quote?
 
 The study used **IBKR / ForecastEx** instrument discovery, quote and settlement-rule auditing, and read-only market observation. This is a different venue/context from the earlier historical Kalshi dataset and **not a record of real executed trades**.
 
@@ -20,7 +20,7 @@ V3's research pipeline addressed:
 2. **Market state:** broker-observed YES/NO bid/ask, available displayed size, delivery mode and observation time.
 3. **Clock semantics:** local wall and monotonic receive times, documented broker timestamps, request latency, stale or delayed feeds, and independent quote alignment.
 4. **Economic interpretation:** actual buyable asks and sizes rather than midpoints, explicit fees/reserves, and the distinction between a quote and a realized fill.
-5. **Scientific provenance:** frozen configurations, sealed observations, checksums, date-level denominators, and adversarial evidence review.
+5. **Research records** include study configurations, observation logs, checksums, daily counts, and internal review notes.
 
 [IBKR capability audit](docs/api_capability_audit.md) · [Read-only API code](code/ibkr/) · [Public schemas](schemas/)
 
@@ -41,7 +41,7 @@ For nested daily-high-temperature thresholds, an appropriately selected lower-th
 | Economics | Higher ask across confirmation polls, exchange fees, tick/slippage reserves and conservative funding stress |
 | Proposed qualification | Rounded total conservative two-leg cost at most `$0.99` |
 | Intended primary endpoint | Fraction of **30 planned dates** with at least one qualifying revalidated basket; date is the unit, not each pair/tick |
-| Controls | Pre-D0 protocol freeze, sealed collection, health denominators, result firewall, no post-result rescue |
+| Controls | Protocol fixed before collection, restricted access to results, and checks on data completeness |
 
 **Crucial status:** strategy-blind shakedown, remediation, acceptance and final pre-D0 freeze were completed, but **the 30-date confirmatory collection did not begin**. The design above is a preserved *protocol*, **not a set of realized findings**.
 
@@ -55,7 +55,7 @@ A point-in-time weather-observation model for **KMDW** might identify a probabil
 
 The first admissible economic screen contained:
 
-| Gate #3 classification | Rows |
+| Initial quote screening | Rows |
 |:--|--:|
 | Total quote rows | 440 |
 | Supported economic rows | 143 |
@@ -64,11 +64,11 @@ The first admissible economic screen contained:
 | Model-data-insufficient rows | 77 |
 | Invalid executable-quote rows | 220 |
 
-**The decisive finding was a missing variable in the information set.** The current M0 did not condition on the same-day maximum already visible at the weather source relevant to contract settlement. Once this already-known state was included as a *diagnostic blocker*, **76 of 78** apparent positives were invalid as usable edge evidence. The remaining **two diagnostic YES 79°F rows** had a maximum reported margin of only **about $0.001624 per contract**.
+The model omitted the highest temperature already reported that day by the settlement source. For example, the station had recorded 79°F before a quote on whether the high would exceed 78°F. This check ruled out **76 of 78** apparent positive margins. The largest remaining margin was approximately **$0.001624 per contract**.
 
-The study's original model route was **closed rather than retuned after this result**. The diagnostic overlay was not a new confirmatory strategy and the apparent margins are not realized PnL.
+I applied this diagnostic to the same quotes that prompted the investigation. The two remaining observations provide no independent test of profitability.
 
-[Study 2 closure](docs/study2_closure.md) · [M0 and evaluation code](code/study2/) · [Historical-data limitations](docs/study2_historical_backfill_contract.md)
+[Study 2 report](docs/study2_closure.md) · [M0 and evaluation code](code/study2/) · [Historical-data limitations](docs/study2_historical_backfill_contract.md)
 
 ## Separate structural and market-mechanics evidence
 
@@ -79,7 +79,7 @@ A subsequent fast structural/timing screen did not produce any **PROMOTE** candi
 
 The overnight diagnostic sample recorded **67/67** valid paired observations as mirror-consistent; it was static over a short inactive-window diagnostic. This does not establish that active daytime order books lack opportunities. It does establish why naive YES/NO double-counting is unsafe.
 
-[Detailed public domain closure](docs/weather_alpha_domain_closure_20261008.md)
+[Summary of the weather studies](docs/weather_alpha_domain_closure_20261008.md)
 
 ## Scientific interpretation
 
@@ -91,15 +91,15 @@ V3 found several ways **apparent** opportunity can fail before or after modeling
 - A protocol completed before D0 is **not** evidence that the confirmatory experiment was run.
 - An archived model's past feature support is not automatically a valid point-in-time feature set for a new venue or product.
 
-The weather-focused foreground search was retired on **2026-10-08**, with narrower passive-watch possibilities retained as contingencies. No positive executable-alpha or real-money profitability claim is made.
+The weather studies concluded on October 8, 2026. The observations do not establish a profitable trading strategy.
 
 ## Code and reading guide
 
 | Resource | Content |
 |:--|:--|
-| [Canonical closure](docs/weather_alpha_domain_closure_20261008.md) | Final conclusion across V1/V2/V3 weather mechanisms |
+| [Final study report](docs/weather_alpha_domain_closure_20261008.md) | Final conclusion across V1/V2/V3 weather mechanisms |
 | [Study 1 frozen protocol](docs/study1_final_frozen_protocol.md) | Exact planned structural consistency design, including endpoint and health rules |
-| [Study 2 closure](docs/study2_closure.md) | Detailed settlement-state discovery and economic kill |
+| [Study 2 report](docs/study2_closure.md) | Detailed settlement-state discovery and economic feasibility assessment |
 | [IBKR API audit](docs/api_capability_audit.md) | What the broker interface could and could not establish |
 | [V3 read-only CLI](code/cli/) | Capability checks, study collectors and historical research utilities |
 | [Research code](code/) · [configurations](configs/) · [schemas](schemas/) · [tests](tests/) | Public implementation and deterministic test coverage |

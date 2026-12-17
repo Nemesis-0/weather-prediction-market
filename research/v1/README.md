@@ -1,6 +1,6 @@
 # V1 — Does static weather information improve market probabilities?
 
-**Study status:** CLOSED · **Setting:** historical Kalshi daily-high-temperature markets · **Final scientific record:** [V1 Final Closure](results/final/V1_FINAL_CLOSURE.md)
+Historical Kalshi markets for daily high temperatures · [Final study report](results/final/V1_FINAL_CLOSURE.md)
 
 ## Question and contribution
 
@@ -72,15 +72,15 @@ The baseline **M2 − M0 PnL difference was only `+$0.06` total**, and the date-
 
 ## Interpretation
 
-**The corrected, frozen V1 specification did not establish reliable incremental predictive or economic value from static NBM `TXN`/`XND` information beyond the 10:00 AM market state in this sample.**
+Adding NBM forecast features to the 10 a.m. market model did not reliably improve probability scores or simulated returns in the corrected evaluation.
 
-This is a limited negative result; it does not show that all public weather information is useless, that other models cannot work, or that all prediction markets are efficient. No post-result tuning was used to rescue the study.
+The evaluation covers 15 dates in three cities. Its findings apply to this forecast representation, observation time, and sample.
 
 ## Research artifacts
 
 | Resource | Location |
 |:--|:--|
-| Final conclusion and manifest | [V1 closure](results/final/V1_FINAL_CLOSURE.md) · [freeze manifest](results/final/V1_FINAL_MANIFEST.txt) |
+| Final conclusion and manifest | [Final study report](results/final/V1_FINAL_CLOSURE.md) · [freeze manifest](results/final/V1_FINAL_MANIFEST.txt) |
 | Model specification | [Frozen conditional-softmax specification](docs/model_specification_pre_weather_results.md) |
 | Timing and information validity | [Source timing correction](docs/v1_source_timing_correction_protocol.md) · [timing audit](results/audits/) |
 | Predictive and economic code | [Modeling and evaluation code](code/modeling/) |
