@@ -6,9 +6,21 @@ This study combines forecasts from NOAA’s National Blend of Models (NBM) with 
 
 ## Key findings
 
-- **Forecast accuracy.** Across 46 dates, 828 contracts represented 138 city-days, each with six possible outcomes. On the 15 evaluation dates, adding NBM information to the market-only model increased mean log loss by 0.0144 (95% block bootstrap CI −0.0376 to +0.0863). Mean log loss was 0.9752 for normalized market prices, 1.0115 for the fitted market model and 1.0259 with weather added. Lower is better. The interval above compares the two fitted models.
-- **Forecast revisions.** Among 179 eligible revisions, prices in the later observation window showed no clear tendency to move in the direction implied by the new forecast (β = −0.0281, 95% block bootstrap CI −0.0728 to +0.0336). With hourly prices and an archive timestamp as a proxy for publication, the exact response time is unknown.
-- **Observed temperatures.** One Chicago session produced 78 positive modeled margins after costs. Given the documented 79°F high on the settlement page, 76 were repeated NO quotes on four thresholds that had already been crossed. The model used a station high from a separate feed. The two remaining quotes cannot establish profitability.
+- **Kalshi forecasts.** On 15 evaluation dates, adding weather to the fitted market model raised mean log loss by 0.0144. The uncertainty interval included zero.
+- **Kalshi revisions.** Across 179 eligible revisions, prices showed no clear tendency to follow the new forecast in the later observation window.
+- **ForecastEx quotes.** In one Chicago session, 76 of 78 positive modeled margins came from repeated NO quotes on four thresholds already crossed according to the settlement page.
+
+The Kalshi sample spans 46 dates, 138 city-days and 828 contracts. Each city-day has six possible outcomes. On the 15 evaluation dates, lower mean log loss indicates better forecasts.
+
+| Prediction | Mean log loss |
+|---|---:|
+| Normalized market prices | 0.9752 |
+| Fitted market model | 1.0115 |
+| Fitted model with weather | 1.0259 |
+
+The 95% block bootstrap interval for the difference between the two fitted models was −0.0376 to +0.0863. The later-window response estimate was β = −0.0281 (95% block bootstrap interval −0.0728 to +0.0336). Hourly prices and an archive timestamp used as a release proxy limit the timing resolution. The earlier window used 196 revisions.
+
+In Chicago, the documented settlement high was 79°F. The model tracked a separate station feed, which can differ from the settlement source. The two remaining positive margins after costs do not establish a profitable trade.
 
 [Recheck the estimates](research/diagnostics/README.md)
 
@@ -42,11 +54,14 @@ V3 also includes a protocol for testing consistency across adjacent temperature 
 
 The [research index](research/README.md) links to code, protocols, and selected results. The public archive omits the full market and weather feeds and local broker records. The commands below run the V3 tests and display help for a read-only tool. They do not reproduce the full historical analysis or place orders.
 
+Use Python 3.12 for the environment below.
+
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 python -m pytest -q research/v3/tests
+python -B research/diagnostics/test_screen_rows.py
 python research/v3/code/cli/run_ibkr_capability_audit.py --help
 ```
 

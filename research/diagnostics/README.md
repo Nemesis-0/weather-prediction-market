@@ -63,11 +63,15 @@ python3 -B research/diagnostics/weather_checks.py --study2 \
   calibration_standardized_residuals.csv economic_screen_rows.csv
 ```
 
+Use the October 7, 2026 Chicago output of the [Study 2 economic screen](../v3/code/study2/economic_kill.py), generated after the model and support checks. A different session can have the same filename and row count. The [shared reader](screen_rows.py) checks the session window, identifiers, strike and side, the support flag and the quote inputs. Supported rows need the temperature state, probability bounds, ask, costs and `economic_margin`. The full set of required headers appears in `REQUIRED`.
+
+Both commands expect 440 rows from 20 cycles, 22 contracts and 143 supported quotes. The original screen gives 78 positive margins. An unsupported file, a missing field or the wrong session stops the check. A valid screen with no positive margins reports zero. Run the offline tests without private data using `python3 -B research/diagnostics/test_screen_rows.py`.
+
 The separate `python3 -B -m research.diagnostics.size_adapter` test uses synthetic quotes and the V3 dependencies. It does not start a session. See [Study 1 status](../v3/README.md).
 
 ## Replay of the settlement condition
 
-With the local screen CSV, add `--screen PATH` to `window_checks.py`. The calculation first reproduces every margin on the 143 rows that originally had an economic margin. It retains the original support mask, prices, fees and reserves. Given a previously displayed settlement high of 79°F, strict exceedance is already certain for strikes below 79°F. A strike of 79°F remains unresolved. The calculation changes the conservative side probability only for crossed strikes.
+Run `python3 -B research/diagnostics/window_checks.py --screen economic_screen_rows.csv` with the same local file. The calculation first reproduces every margin on the 143 rows that originally had an economic margin. It retains the original support mask, prices, fees and reserves. Given a previously displayed settlement high of 79°F, strict exceedance is already certain for strikes below 79°F. A strike of 79°F remains unresolved. The calculation changes the conservative side probability only for crossed strikes.
 
 Positive margins fall from 78 to 2. The largest remaining value is $0.001624 per contract. The displayed high is a separate historical observation supplied to this replay. The station maximum in the CSV also equals 79°F, but cannot establish what the settlement page displayed. This single-session calculation does not estimate execution or profit.
 

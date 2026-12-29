@@ -16,6 +16,7 @@ PUBLICATION_ALLOWLIST = frozenset({
     'research/v1/README.md',
     'research/v2/README.md',
     'research/v3/README.md',
+    'research/v3/docs/README.md',
     'research/shared/README.md',
     'research/shared/docs/historical_documentation_guide.md',
     'research/shared/docs/research_protocol.md',

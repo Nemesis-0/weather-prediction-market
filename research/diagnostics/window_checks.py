@@ -8,6 +8,11 @@ from math import isclose
 from pathlib import Path
 from statistics import median
 
+if __package__:
+    from .screen_rows import load_screen
+else:
+    from screen_rows import load_screen
+
 
 def rows(path):
     with path.open(encoding="utf-8-sig", newline="") as f:
@@ -86,28 +91,23 @@ def acceptance(path=None):
 def replay(path):
     # Conditional on the separately documented settlement high. Preserve the
     # original support mask and the existing prices, fees and calibration bounds.
-    screen = [r for r in rows(path) if r["economic_margin"]]
-    if (len(screen) != 143 or any(r["event_date"] != "2026-10-07" or
-            float(r["running_max_f"]) != 79 or r["side"] not in {"N", "Y"} for r in screen)):
-        raise ValueError("Expected the October 7 supported rows")
+    total, screen = load_screen(path)
+    print("Screen rows, supported rows", total, len(screen))
+
     probs = [float(r["q_hat"]) for r in sorted(screen, key=lambda r:r["response_received_utc"])
              if float(r["threshold_f"]) == 78 and r["side"] == "N"]
-    if len(probs) != 19:
-        raise ValueError("Unexpected 78 degree poll count")
     print("78 F model probability of strict exceedance, first / min / max",
           probs[0], min(probs), max(probs))
     before, after = [], []
     for r in screen:
-        yes = r["side"] == "Y"
-        p = float(r["q_L"]) if yes else 1-float(r["q_U"])
-        cost = float(r["ask"]) + float(r["verified_fee_and_reserve_cost"])
-        if not isclose(p-cost, float(r["economic_margin"]), abs_tol=1e-9):
-            raise ValueError("Archived margin does not match quote inputs")
-        before.append(p-cost)
+        before.append(float(r["economic_margin"]))
         # Strict exceedance. A strike equal to 79 is still undecided.
         if float(r["threshold_f"]) < 79:
-            p = float(yes)
-        after.append(p-cost)
+            cost = float(r["ask"]) + float(r["verified_fee_and_reserve_cost"])
+            after.append(float(r["side"] == "Y") - cost)
+        else:
+            after.append(before[-1])
+
     print("Positive margins before/after settlement condition",
           sum(x > 0 for x in before), sum(x > 0 for x in after), "largest remaining", max(after))
 
@@ -120,4 +120,7 @@ if __name__ == "__main__":
     windows(Path(__file__).resolve().parents[1]/"v2/results")
     acceptance(args.acceptance)
     if args.screen:
-        replay(args.screen)
+        try:
+            replay(args.screen)
+        except (OSError, csv.Error, ValueError) as exc:
+            parser.error(f"Invalid --screen input: {exc}")

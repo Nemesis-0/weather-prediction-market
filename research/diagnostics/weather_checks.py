@@ -7,6 +7,11 @@ from itertools import accumulate
 from pathlib import Path
 from statistics import mean
 
+if __package__:
+    from .screen_rows import load_screen
+else:
+    from screen_rows import load_screen
+
 
 def read(path):
     with path.open(encoding="utf-8-sig", newline="") as fh:
@@ -38,6 +43,7 @@ def empirical_crps(sample):
 
 
 def v3(states, validation, residuals, quotes):
+    total, screen = load_screen(quotes)
     sample = defaultdict(list)
     for r in read(states):
         if r["split"] in {"train", "calibration"} and r["state_available"].lower()=="true":
@@ -84,8 +90,7 @@ def v3(states, validation, residuals, quotes):
     for sign in ("pooled", "below", "at/above"):
         v = cells[sign,3]
         print("0.15 to <0.20", sign, sum(map(len,v.values())), len(v), averages(v))
-    screen = read(quotes)
-    pos = [r for r in screen if float(r["economic_margin"] or 0)>0]
+    pos = [r for r in screen if float(r["economic_margin"]) > 0]
     counts = Counter()
     for r in pos:
         d = float(r["delta_f"])
@@ -94,7 +99,7 @@ def v3(states, validation, residuals, quotes):
             raise ValueError("Quote does not match the original calibration distribution")
         key = ("below" if d<0 else "at/above", int(p*20))
         counts[r["event_date"],r["side"],r["threshold_f"],len(cells[key])<100] += 1
-    print("Screen rows, positive rows",len(screen),len(pos))
+    print("Screen rows, supported rows, positive rows", total, len(screen), len(pos))
     for key, n in sorted(counts.items()):
         print("date, side, threshold, <100 dates after split", key, n)
 
@@ -107,4 +112,7 @@ if __name__ == "__main__":
     influence(Path(__file__).resolve().parents[1] /
               "v2/results/market_reaction/v2_market_reaction_date_contributions.csv")
     if args.study2:
-        v3(*args.study2)
+        try:
+            v3(*args.study2)
+        except (OSError, csv.Error, KeyError, TypeError, ValueError, ArithmeticError) as exc:
+            parser.error(f"Invalid --study2 input: {exc}")

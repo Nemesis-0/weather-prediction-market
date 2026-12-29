@@ -1,18 +1,16 @@
 # Research studies and scientific record
 
-This repository contains three sequential research versions. Each version addresses a **different scientific question** and has its own protocol, code, results and claim boundary. For a narrative overview of the experiments and key findings, begin with the [project README](../README.md).
+The [project overview](../README.md) summarizes the comparisons. Each study has its own data, code and protocol.
 
-| Study | Data and evaluation | Main outcome | Detailed entry |
-|:--|:--|:--|:--|
-| **V1 — Static forecasts** | Historical Kalshi, 46 dates, 138 city-days; market-only vs. weather-augmented multiclass probabilities | No reliable incremental predictive or economic value after point-in-time correction | [V1 methods and findings](v1/README.md) |
-| **V2 — Forecast revisions** | Kalshi event study aligned to NOAA forecast archive timestamps; 196 first-window and 179 later-window events | Neither window established reliable positive directional repricing | [V2 methods and findings](v2/README.md) |
-| **V3 — Executable mechanisms** | Prospective IBKR / ForecastEx market observations and contract/settlement integrity controls | Study 1 frozen but unrun; Study 2 model route closed; no executable-alpha claim established | [V3 methods and findings](v3/README.md) |
+| Research question | Comparison |
+|---|---|
+| [Do forecasts add information beyond prices?](v1/README.md) | On 15 test dates, adding NOAA forecasts to the fitted Kalshi model gave no clear improvement. |
+| [How did prices respond to revisions?](v2/README.md) | The early and later windows contained 196 and 179 eligible revisions. Neither showed a clear positive directional response. |
+| [Which apparent price differences survived a settlement check?](v3/README.md) | In one Chicago session, conditioning on a recorded high left 2 of 78 positive modeled margins. The separate threshold consistency study ended before confirmatory collection began. |
 
 ## Reading paths
 
-**For research questions and findings:** [V1](v1/README.md) → [V2](v2/README.md) → [V3](v3/README.md).
-
-**For replication.** [Public diagnostics](diagnostics/README.md) include the effect of dropping a date, the role of forecast timing and a comparison of distributional forecasts across Chicago hours.
+[Public diagnostics](diagnostics/README.md) cover the effect of dropping a date, the timing of forecast releases and distributional forecasts across Chicago hours.
 
 **Original specifications and evidence**
 
@@ -20,7 +18,7 @@ This repository contains three sequential research versions. Each version addres
 - V2: [market-reaction protocol](v2/docs/v2_market_reaction_protocol.md), [later-window protocol](v2/docs/v2_h2_2_residual_assimilation_protocol.md), [final closure](v2/results/final/V2_FINAL_CLOSURE.md).
 - V3: [structural pre-D0 protocol](v3/docs/study1_final_frozen_protocol.md), [settlement-aware Study 2 closure](v3/docs/study2_closure.md), [domain closure](v3/docs/weather_alpha_domain_closure_20261008.md).
 
-**For implementation:** [V1 code](v1/code/), [V2 code](v2/code/), [V3 code and tests](v3/code/), and [cross-study historical components](shared/README.md).
+**Implementation** · [V1 code](v1/code/), [V2 code](v2/code/), [V3 code and tests](v3/code/), and [cross-study historical components](shared/README.md).
 
 ## Interpretation boundaries
 
