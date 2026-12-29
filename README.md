@@ -18,13 +18,17 @@ The Kalshi sample spans 46 dates, 138 city-days and 828 contracts. Each city-day
 | Fitted market model | 1.0115 |
 | Fitted model with weather | 1.0259 |
 
-The 95% block bootstrap interval for the difference between the two fitted models was −0.0376 to +0.0863. The later-window response estimate was β = −0.0281 (95% block bootstrap interval −0.0728 to +0.0336). Hourly prices and an archive timestamp used as a release proxy limit the timing resolution. The earlier window used 196 revisions.
+The fitted market model already had higher log loss than normalized prices (1.0115 versus 0.9752). The 0.0144 increase from adding weather is relative to that weaker fitted baseline. Its 95% block bootstrap interval was −0.0376 to +0.0863.
 
-In Chicago, the documented settlement high was 79°F. The model tracked a separate station feed, which can differ from the settlement source. The two remaining positive margins after costs do not establish a profitable trade.
+The later-window response estimate was β = −0.0281 (95% block bootstrap interval −0.0728 to +0.0336). Hourly prices and an archive timestamp used as a release proxy limit the timing resolution. The earlier window used 196 revisions.
+
+In Chicago, both the station feed and the settlement page had reached 79°F. At the first poll, the model still assigned only a 17.57% probability to a final high above 78°F. It allowed the settlement high to fall below the station reading because the two feeds can differ. The model lacked the high already shown on the settlement page, which had resolved that threshold. The two remaining positive margins after costs do not establish a profitable trade.
 
 ## When does the temperature model beat a simple forecast?
 
-On 208 of 279 mornings (06:00–12:00 Chicago time), the frozen model (M0) gave a lower distributional forecast error than a historical benchmark. It did so on just 3 evenings (18:00–24:00). By evening, the daily high has often already occurred, and the historical distribution puts much of its mass near zero remaining warming.
+Across the full day, the historical benchmark had lower mean continuous ranked probability score (CRPS) than the frozen model (2.0412°F versus 2.2663°F, weighting dates equally). The model won on 85 of 279 dates.
+
+On 208 of 279 mornings (06:00–12:00 Chicago time), the frozen model (M0) had lower CRPS than the same benchmark. It did so on just 3 evenings (18:00–24:00). By evening, the daily high has often already occurred, and the historical distribution puts much of its mass near zero remaining warming.
 
 ![Date-balanced forecast error in four Chicago time blocks](research/diagnostics/time_blocks.svg)
 
@@ -59,4 +63,4 @@ python -B research/diagnostics/test_screen_rows.py
 python research/v3/code/cli/run_ibkr_capability_audit.py --help
 ```
 
-See the [data policy](DATA_POLICY.md) for sources and limits on replication.
+The [data policy](DATA_POLICY.md) describes the sources, limits on replication and internal review process.
