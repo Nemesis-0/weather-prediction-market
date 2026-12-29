@@ -52,14 +52,14 @@
       "migration_sha256": "f9dde43d812ca5598e5b3fe88c6435e6994059d0f770b86797685ad72ce3f1c1"
     },
     "research/v2/README.md": {
-      "current_bytes": 6485,
-      "current_sha256": "d11218024428a054bc9379ce1cf28b7e92102d6c7f80a77176857d3bca1d4bd4",
+      "current_bytes": 6938,
+      "current_sha256": "9ca8bb6013db4e039b9ae0934102c33fd606b5e0021673a542ffbe8b47aebf19",
       "migration_bytes": 709,
       "migration_sha256": "8a8bfd96c8e237ad4f9bc94d1a67b3bd1abb478bdd31cfdcf89feda9694d4956"
     },
     "research/v3/README.md": {
-      "current_bytes": 8757,
-      "current_sha256": "ffa779b85b4e849a7aa5231f952de7af48fb7044eb915fb7bb19319d5788f3ff",
+      "current_bytes": 8891,
+      "current_sha256": "9ca6f04861fb3dd9c1f35303f9e09cebcb7a84cc198c78e43073b2b2a4eb7de0",
       "migration_bytes": 992,
       "migration_sha256": "feb121fa3947a3564ebc416e725105250e046805d6a1472a4d4fb509001dcc83"
     }

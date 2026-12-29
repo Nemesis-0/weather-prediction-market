@@ -13,7 +13,7 @@ The analysis measured how closely changes in the six market probabilities aligne
 | Component | Description |
 |:--|:--|
 | Venues and geography | Kalshi six-bucket daily-high-temperature contracts, NYC / Chicago / Denver |
-| Weather data | NOAA/NBM NBS `TXN` and `XND`, with source-supported publication times |
+| Weather data | NOAA/NBM NBS `TXN` and `XND`, timed by the AWS mirror’s `Last-Modified` field |
 | Market data | Historical 60-minute candle snapshots mapped to six normalized probability buckets |
 | Calendar | 46 consecutive dates |
 | Reconstructed weather states | **552** |
@@ -70,9 +70,11 @@ Further diagnostics examined spread/price-mass changes, time offsets, date conce
 
 ### Important timing limitation
 
-Because the historical market source uses **60-minute candles**, POST1 and POST2 cannot be read as exact +60 and +120 minute quotes. H2.2's recorded POST1 median offset was approximately **+85 minutes**, and POST2's approximately **+145 minutes** from source-backed publication times.
+Because the historical market source uses **60-minute candles**, POST1 and POST2 cannot be read as exact +60 and +120 minute quotes. H2.2's recorded POST1 median offset was approximately **+85 minutes**, and POST2's approximately **+145 minutes** from the timestamps on the AWS mirror.
 
 The integer forecast fields also limit resolution. Both `TXN` and `XND` changed by at most 1°F in absolute value in 180/196 first-window events and 164/179 later-window events. These account for 80.11% and 79.89% of the respective projection denominators. Estimating the effect of rounding would require unrounded forecasts for the same targets and release times.
+
+**Sensitivity to timing and revision size.** Among the 16 first-window revisions with a change larger than 1°F in either field, the slope was +0.11406. Excluding September 24 leaves 14 such events and a slope of +0.00350. The later-window slope across all revision sizes barely moved when that date was excluded (−0.02814 to −0.02918). [Compare windows on the published event tables](../diagnostics/README.md#revision-size-and-timing).
 
 ## Final conclusion
 
