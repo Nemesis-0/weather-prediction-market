@@ -45,4 +45,4 @@ The [original scientific research protocols](research/shared/docs/research_proto
 
 ## Internal research review
 
-In the archived study records, “Independent Review,” “gates,” and “checkpoints” refer to internal checks of methods and implementation. The studies did not undergo formal external peer review. The labels do not imply institutional endorsement.
+AI tools supported discussions of research questions and reviews of methods and implementation. Some “Independent Review” labels replaced references to an AI reviewer in the November revision. The original V2 protocol also preserves an internal reviewer heading. The studies did not undergo external peer review. The labels alone cannot establish model versions. The labels do not imply institutional endorsement.

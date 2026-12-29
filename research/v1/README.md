@@ -41,6 +41,8 @@ The common regularization grid was `0.001, 0.01, 0.1, 1, 10`. Development used r
 
 ### Publication-time validity
 
+The original timing census describes the inputs before correction. Historical reconstruction still expects untracked inputs under `data/` and local outputs under `results/` at the repository root. The archived public tables can be inspected separately. The [corrected manifest](results/audits/v1_final_corrected_manifest.txt) identifies the files for the revised estimates.
+
 A source-backed NOAA publication-timing census identified **four observations** for which the initially selected forecast was not publicly available before the frozen 10:00 AM decision time. Each was replaced mechanically with the latest source-verified available forecast; cities, dates, model family, selection grid, scoring and execution rules remained unchanged.
 
 The final record reports **zero remaining weather-availability violations** and **zero future market-snapshot violations** across 138 city-days. The corrected 15-date period is termed **corrected historical evaluation**, **not an untouched holdout**, because the original outcomes had previously been inspected.

@@ -22,7 +22,7 @@ V3's research pipeline addressed:
 4. **Economic interpretation:** actual buyable asks and sizes rather than midpoints, explicit fees/reserves, and the distinction between a quote and a realized fill.
 5. **Research records** include study configurations, observation logs, checksums, daily counts, and internal review notes.
 
-[IBKR capability audit](docs/api_capability_audit.md) · [Read-only API code](code/ibkr/) · [Public schemas](schemas/)
+[IBKR design checklist](docs/api_capability_audit.md) · [Read-only API code](code/ibkr/) · [Public schemas](schemas/)
 
 ## Study 1 — Structural consistency across adjacent thresholds
 
@@ -47,6 +47,8 @@ For nested daily-high-temperature thresholds, an appropriately selected lower-th
 
 [Frozen confirmatory protocol](docs/study1_final_frozen_protocol.md) · [Pre-D0 acceptance](docs/study1_acceptance_pass_2026-10-06.md) · [Implementation](code/study1/)
 
+**Acceptance follow-up.** Of 160 pair checks, 62 were eligible and 98 unavailable. The frozen parser rejects comma-grouped size strings. The aggregate counts cannot establish how many checks this affected. The [offline adapter](../diagnostics/size_adapter.py) accepts strictly grouped integer sizes in field `85` only. It leaves price and structural checks in place. Any renewed collection would need its own version, quote replay and fresh strategy-blind acceptance. The API checklist records planned checks. The dated acceptance report records what ran.
+
 ## Study 2 — Settlement-aware intraday weather nowcasting
 
 ### Hypothesis
@@ -64,15 +66,17 @@ The first admissible economic screen contained:
 | Model-data-insufficient rows | 77 |
 | Invalid executable-quote rows | 220 |
 
-The model omitted the highest temperature already reported that day by the settlement source. For example, the station had recorded 79°F before a quote on whether the high would exceed 78°F. This check ruled out **76 of 78** apparent positive margins. The largest remaining margin was approximately **$0.001624 per contract**.
+At the 78°F threshold, the IEM/ASOS running high was 79°F. M0 used that high as an input, yet estimated a 17.57% chance of a final high above 78°F. The WU settlement page had also shown 79°F. The missing input was the high **as displayed by the settlement source at decision time**. A forecast distribution can assign mass below an observation from a different feed. Treating the station reading as an unconditional floor would miss that distinction.
 
-The diagnostic used the same quotes that prompted the investigation. The two remaining observations provide no independent test of profitability.
+On October 7, 2026, 19 polls at each of four NO thresholds (75–78°F) account for 76 of 78 positive rows in a single session of about nine minutes. The two YES rows at 79°F had a maximum remaining margin of about $0.001624 per contract. The settlement overlay was developed on this session. There is no independent profitability test.
+
+A [retrospective calibration check](../diagnostics/README.md) separates thresholds on opposite sides of the running high and compares M0 with a simple historical distribution.
 
 [Study 2 report](docs/study2_closure.md) · [M0 and evaluation code](code/study2/) · [Historical-data limitations](docs/study2_historical_backfill_contract.md)
 
 ## Separate structural and market-mechanics evidence
 
-A subsequent fast structural/timing screen did not produce any **PROMOTE** candidate among the completed deterministic guaranteed-payoff mechanisms. An observed ForecastEx paired-book property also showed that YES and NO top-of-book fields are **mirrored**, rather than freely independent liquidity:
+None of the deterministic payoff mechanisms examined in the subsequent timing screen advanced to prospective evaluation. An observed ForecastEx paired-book property also showed that YES and NO top-of-book fields are **mirrored**, rather than freely independent liquidity:
 
 - `Ask_Y + Bid_N = $1.00`
 - `Ask_N + Bid_Y = $1.00`

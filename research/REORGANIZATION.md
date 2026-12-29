@@ -20,4 +20,4 @@
 
 ## Documentation updates
 
-The November 2026 revision renamed three review documents and updated their references. The migration ledger records the original and revised file hashes. The research results and original Study 1 freeze manifest remain unchanged.
+The November 2026 revision renamed three review documents. It also changed references, passages of prose, attributions for internal reviews and labels in code. Some earlier labels remain visible in Git history. The [review notes](../DATA_POLICY.md#internal-research-review) explain the terminology. The migration ledger records the original and revised file hashes. The research results and original Study 1 freeze manifest remain unchanged.

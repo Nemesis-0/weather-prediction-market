@@ -6,15 +6,19 @@ This study combines forecasts from NOAA’s National Blend of Models (NBM) with 
 
 ## Key findings
 
-- **Forecast accuracy.** Across 46 dates, 828 contracts represented 138 city-days, each with six possible outcomes. On the 15 evaluation dates, adding NBM information to the market-only model increased mean log loss by 0.0144 (95% block bootstrap CI −0.0376 to +0.0863). The sample showed no reliable improvement.
-- **Forecast revisions.** Among 179 eligible revisions, prices in the later observation window showed no clear tendency to move in the direction implied by the new forecast (β = −0.0281, 95% block bootstrap CI −0.0728 to +0.0336). Hourly prices limit the precision of response time estimates.
-- **Observed temperatures.** Of 78 ForecastEx quote observations with apparent positive margins after costs, 76 involved thresholds the settlement source had already recorded as exceeded. The remaining two observations provided no evidence of realized profit.
+- **Forecast accuracy.** Across 46 dates, 828 contracts represented 138 city-days, each with six possible outcomes. On the 15 evaluation dates, adding NBM information to the market-only model increased mean log loss by 0.0144 (95% block bootstrap CI −0.0376 to +0.0863). Mean log loss was 0.9752 for normalized market prices, 1.0115 for the fitted market model and 1.0259 with weather added. Lower is better. The interval above compares the two fitted models.
+- **Forecast revisions.** Among 179 eligible revisions, prices in the later observation window showed no clear tendency to move in the direction implied by the new forecast (β = −0.0281, 95% block bootstrap CI −0.0728 to +0.0336). With hourly prices and an archive timestamp as a proxy for publication, the exact response time is unknown.
+- **Observed temperatures.** One Chicago session produced 78 positive modeled margins after costs. Of these, 76 were repeated NO quotes at four nested thresholds already crossed on the settlement page. The model included a station high from another feed. It missed what the settlement page had already shown. Neither of the two remaining quotes establishes profitability.
+
+[Recheck the estimates](research/diagnostics/README.md) · [Sources and internal review](DATA_POLICY.md#internal-research-review)
 
 ## Which forecast was available at the decision time?
 
 A forecast’s model cycle can precede its public release. An audit of publication times across 138 city-days identified four forecasts unavailable at 10 a.m. local time. The revised analysis used the latest eligible forecasts for those four cases. The estimates above reflect this retrospective correction.
 
-[Publication-time audit](research/v1/results/audits/v1_noaa_publication_timing_census.csv) · [Four corrected inputs](research/v1/results/audits/v1_weather_timing_correction_rows.csv)
+[Initial publication-time audit](research/v1/results/audits/v1_noaa_publication_timing_census.csv) · [Four corrected inputs](research/v1/results/audits/v1_weather_timing_correction_rows.csv)
+
+[Final corrected manifest](research/v1/results/audits/v1_final_corrected_manifest.txt)
 
 ## Studies and evidence
 
@@ -38,4 +42,4 @@ python -m pytest -q research/v3/tests
 python research/v3/code/cli/run_ibkr_capability_audit.py --help
 ```
 
-See the [data and review notes](DATA_POLICY.md) for source details, internal checks, and limits on replication.
+See the [data and review notes](DATA_POLICY.md) for source limitations, AI-assisted discussion of methods and the scope of internal review.

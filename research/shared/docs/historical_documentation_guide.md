@@ -59,16 +59,12 @@ Canonical V3 records now include:
 
 - [`v3/weather_alpha_domain_closure_20261008.md`](../../v3/docs/weather_alpha_domain_closure_20261008.md) - final domain-level allocation decision.
 - [`v3/study2_closure.md`](../../v3/docs/study2_closure.md) - current M0 settlement-aware route closure.
-- Static structural/timing screening is summarized in the final domain closure; detailed alpha-funnel working checkpoints remain in the local/private research workspace and are not part of the public repository.
+- Static structural/timing screening is summarized in the final domain closure; detailed working checkpoints are absent from the current checkout. Earlier revisions may still be accessible.
 - [`v3/study1_final_frozen_protocol.md`](../../v3/docs/study1_final_frozen_protocol.md) - final pre-D0 Study 1 protocol; confirmatory collection never started.
 - [`v3/research_charter.md`](../../v3/docs/research_charter.md) - historical V3 governance charter; superseded for current status by the final domain closure.
 - [`v3/api_capability_audit.md`](../../v3/docs/api_capability_audit.md) - infrastructure audit retained for reproducibility.
 
-Pre-freeze, remediation, acceptance, and adversarial-review documents are kept as
-provenance but are not recommended as first-entry reading for the project. Study 1 review records are retained as historical audit evidence.
-The public documentation uses reviewer-neutral terminology; original freeze
-hashes remain recorded separately from the current public file hashes.
-Some hyperlinks were updated, with revisions accounted for in the migration ledger.
+Pre-freeze and acceptance records document the sequence of internal checks. The [review notes](../../../DATA_POLICY.md#internal-research-review) describe the labels. Original freeze hashes and current documentation hashes are recorded separately.
 
 ## Result and data guides
 

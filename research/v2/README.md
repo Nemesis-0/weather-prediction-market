@@ -20,7 +20,7 @@ The analysis measured how closely changes in the six market probabilities aligne
 | Sequential revision pairs | **414** |
 | Pairs changing `TXN` and/or `XND` | **220** |
 
-Forecast cycles were **not** assumed to become public at nominal initialization time. The event study used source-backed availability and synchronized market snapshots.
+The historical scripts expect the original root-level `data/` and `results/` layout. The date-deletion check below uses only the published table. The analysis uses the AWS mirror's `Last-Modified` timestamp as a proxy for forecast availability. Publication through another channel may differ. Nominal model initialization time alone does not establish availability.
 
 ## Hypothesis and estimator
 
@@ -43,6 +43,8 @@ A positive estimate indicates price movement aligned with the weather revision i
 - **Result:** no reliable positive first-window response established.
 
 [Market-reaction study protocol](docs/v2_market_reaction_protocol.md) · [Published metrics](results/market_reaction/)
+
+**Date sensitivity.** Three events on 24 September 2026 account for 74.1% of the signed net numerator and 5.86% of the denominator. Omitting that date changes the H2.1 slope from +0.029570 to +0.008130. Opposing signed contributions can cancel. This calculation is distinct from the denominator concentration check in H2.2. [Recompute each omission](../diagnostics/README.md).
 
 ### H2.2 — Later-window directional association
 
@@ -70,7 +72,9 @@ Further diagnostics examined spread/price-mass changes, time offsets, date conce
 
 Because the historical market source uses **60-minute candles**, POST1 and POST2 cannot be read as exact +60 and +120 minute quotes. H2.2's recorded POST1 median offset was approximately **+85 minutes**, and POST2's approximately **+145 minutes** from source-backed publication times.
 
-The scientifically accurate phrase is **later-window post-publication directional association**—not a claim of identified minute-by-minute delay or causal information assimilation.
+The integer forecast fields also limit resolution. Both `TXN` and `XND` changed by at most 1°F in absolute value in 180/196 first-window events and 164/179 later-window events. These account for 80.11% and 79.89% of the respective projection denominators. Estimating the effect of rounding would require unrounded forecasts for the same targets and release times.
+
+The heading on line 336 of the [frozen H2.2 protocol](docs/v2_h2_2_residual_assimilation_protocol.md) records an internal review request. See the [review history](../../DATA_POLICY.md#internal-research-review).
 
 ## Final conclusion
 
