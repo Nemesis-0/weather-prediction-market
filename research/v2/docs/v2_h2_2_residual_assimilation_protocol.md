@@ -333,7 +333,7 @@ the eventual sign, magnitude, or significance of H2.2.
 
 ---
 
-# Astra-required final pre-result additions
+# Final pre-result additions
 
 ## Actual event-time offsets
 

@@ -6,7 +6,10 @@ import json
 import re
 import sys
 
+H22 = 'research/v2/docs/v2_h2_2_residual_assimilation_protocol.md'
+H22_CONTENT = '8b3ca498d52ce95a305dcf2b0917fcba22431e8de2ad54bead7160b663662957'
 PUBLICATION_ALLOWLIST = frozenset({
+    H22,
     'README.md',
     'DATA_POLICY.md',
     'research/README.md',
@@ -56,6 +59,12 @@ def verify(root: Path) -> None:
             expected_hash, expected_length = historical_hash, historical_length
         if digest(data) != expected_hash or len(data) != expected_length:
             raise RuntimeError(f'File integrity mismatch: {path}')
+
+    # The archived H2.2 protocol and this edition differ only in a section heading.
+    lines = (root / H22).read_bytes().splitlines(keepends=True)
+    if (lines[335:336] != [b'# Final pre-result additions\n']
+            or digest(b''.join(lines[:335] + lines[336:])) != H22_CONTENT):
+        raise RuntimeError('H2.2 specification differs from the archived body')
 
     unchanged = 0
     for old, rec in d['files'].items():

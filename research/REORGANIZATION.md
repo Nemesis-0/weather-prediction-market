@@ -21,3 +21,5 @@
 ## Documentation updates
 
 The November 2026 revision renamed three review documents and updated the related text, references, review attributions and code labels. The migration ledger records the original and revised file hashes. The research results and original Study 1 freeze manifest remain unchanged.
+
+The [H2.2 specification](v2/docs/v2_h2_2_residual_assimilation_protocol.md) has one revised heading. The [frozen file](https://github.com/Nemesis-0/weather-prediction-market/blob/29f5a7a44a184de1145a9fe35587f906568ea560/research/v2/docs/v2_h2_2_residual_assimilation_protocol.md) matches the original execution digest. The verifier checks the rest of the text byte for byte.

@@ -8,13 +8,21 @@ This study combines forecasts from NOAA’s National Blend of Models (NBM) with 
 
 - **Forecast accuracy.** Across 46 dates, 828 contracts represented 138 city-days, each with six possible outcomes. On the 15 evaluation dates, adding NBM information to the market-only model increased mean log loss by 0.0144 (95% block bootstrap CI −0.0376 to +0.0863). Mean log loss was 0.9752 for normalized market prices, 1.0115 for the fitted market model and 1.0259 with weather added. Lower is better. The interval above compares the two fitted models.
 - **Forecast revisions.** Among 179 eligible revisions, prices in the later observation window showed no clear tendency to move in the direction implied by the new forecast (β = −0.0281, 95% block bootstrap CI −0.0728 to +0.0336). With hourly prices and an archive timestamp as a proxy for publication, the exact response time is unknown.
-- **Observed temperatures.** One Chicago session produced 78 positive modeled margins after costs. Of these, 76 were repeated NO quotes at four nested thresholds already crossed on the settlement page. The model included a station high from another feed. It missed what the settlement page had already shown. Neither of the two remaining quotes establishes profitability.
+- **Observed temperatures.** One Chicago session produced 78 positive modeled margins after costs. Given the documented 79°F high on the settlement page, 76 were repeated NO quotes on four thresholds that had already been crossed. The model used a station high from a separate feed. The two remaining quotes cannot establish profitability.
 
 [Recheck the estimates](research/diagnostics/README.md)
 
+## When does the temperature model beat a simple forecast?
+
+On 208 of 279 mornings (06:00–12:00 Chicago time), the frozen model (M0) gave a lower distributional forecast error than a historical benchmark. It did so on just 3 evenings (18:00–24:00). By evening, the daily high has often already occurred, and the historical distribution puts much of its mass near zero remaining warming.
+
+![Date-balanced forecast error in four Chicago time blocks](research/diagnostics/time_blocks.svg)
+
+This exploratory comparison scores temperature forecasts. It cannot establish a trading return. Run `python3 -B research/diagnostics/time_blocks.py` to recompute the figure from [daily scores](research/diagnostics/daily_crps.csv). [Scoring method](research/diagnostics/README.md#time-of-day)
+
 ## Which forecast was available at the decision time?
 
-A forecast’s model cycle can precede its public release. An audit of publication times across 138 city-days identified four forecasts unavailable at 10 a.m. local time. The revised analysis used the latest eligible forecasts for those four cases. The estimates above reflect this retrospective correction.
+A forecast’s model cycle can precede its public release. An audit of publication times across 138 city-days identified four forecasts unavailable at 10 a.m. local time. The revised analysis used the latest eligible forecasts for those four cases. In the separate revision study, the AWS mirror timestamp approximates when traders could access each release. The estimates above reflect this retrospective correction.
 
 [Initial publication-time audit](research/v1/results/audits/v1_noaa_publication_timing_census.csv) · [Four corrected inputs](research/v1/results/audits/v1_weather_timing_correction_rows.csv)
 

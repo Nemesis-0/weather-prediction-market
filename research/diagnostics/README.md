@@ -70,3 +70,29 @@ The separate `python3 -B -m research.diagnostics.size_adapter` test uses synthet
 With the local screen CSV, add `--screen PATH` to `window_checks.py`. The calculation first reproduces every margin on the 143 rows that originally had an economic margin. It retains the original support mask, prices, fees and reserves. Given a previously displayed settlement high of 79°F, strict exceedance is already certain for strikes below 79°F. A strike of 79°F remains unresolved. The calculation changes the conservative side probability only for crossed strikes.
 
 Positive margins fall from 78 to 2. The largest remaining value is $0.001624 per contract. The displayed high is a separate historical observation supplied to this replay. The station maximum in the CSV also equals 79°F, but cannot establish what the settlement page displayed. This single-session calculation does not estimate execution or profit.
+
+## Time of day
+
+The target is the final settlement-source high minus the running station high in °F. Each reference distribution uses the available states in the corresponding Chicago time block during training and calibration in 2024–25. For each validation date and block, average the continuous ranked probability scores (CRPS) over available states. Then give each date one vote. A win requires a strictly lower daily score. The four blocks cover the same 279 dates from January 1 to October 6, 2026.
+
+| Chicago hours | States | M0 | Empirical | Days M0 wins |
+|---|---:|---:|---:|---:|
+| 00–06 | 2,820 | 3.9376 | 4.0313 | 178 |
+| 06–12 | 3,348 | 2.9821 | 3.4178 | 208 |
+| 12–18 | 3,348 | 1.1923 | 0.9491 | 108 |
+| 18–24 | 3,348 | 1.2187 | 0.0787 | 3 |
+| Full day | 12,864 | 2.2663 | 2.0412 | 85 |
+
+The full-day calculation averages all available states within each date. The morning advantage therefore coexists with a higher full-day error. Matching the historical distribution by individual hour instead reduces its full-day CRPS to 1.9261°F. These comparisons were selected after examining the data. Adjacent dates can be dependent.
+
+**Check the numbers without the original feeds.** The [daily scores](daily_crps.csv) contain one row per date and six-hour block, with the number of available states and three mean scores. They contain no individual observations or quotes. From the root, run
+
+    python3 -B research/diagnostics/time_blocks.py
+    python3 -B research/diagnostics/time_blocks.py --hourly
+
+The [script](time_blocks.py) weights blocks by their available state counts within each date, then averages over dates. Against the hourly reference M0 wins 175 mornings, 3 evenings and 50 full days. The aggregate check cannot validate the underlying feeds.
+
+**Rebuild the daily table.** With authorized copies of both Study 2 tables, the same program checks the UTC timestamp against the Chicago date and minute (Python 3.9+ with IANA time zone data), then checks the residual and split for each available validation state. It uses the stored M0 CRPS and recalculates the two empirical scores from 33,679 earlier states. The historical pools give equal weight to each available state within the relevant time bin. It compares all 1,116 rows with the published summary.
+
+    python3 -B research/diagnostics/time_blocks.py model_ready_states.csv validation_predictions.csv
+    python3 -B research/diagnostics/time_blocks.py model_ready_states.csv validation_predictions.csv --hourly

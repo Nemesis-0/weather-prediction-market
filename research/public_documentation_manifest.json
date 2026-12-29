@@ -4,32 +4,32 @@
   "scope": "Documentation updates since the November 2026 repository reorganization.",
   "updated_files": {
     "DATA_POLICY.md": {
-      "current_bytes": 4397,
-      "current_sha256": "9121bc336f8aa6dec6061197f9abf289c8056a0ef2d11d77b5bcad985c7baeb2",
+      "current_bytes": 4463,
+      "current_sha256": "5641d39aaaddf4d3cbbce2675d97b9e267a597e85dd019a63203ef9827e4505e",
       "migration_bytes": 3887,
       "migration_sha256": "5ef7312f95e868cc024e9e075ffdfb743e7e4f703a1637e41349a1451cc74624"
     },
     "README.md": {
-      "current_bytes": 4102,
-      "current_sha256": "31c1fe3d5074b9a2748332f29fc563bab252e82cdd9bfde1013a274f5db7045f",
+      "current_bytes": 4965,
+      "current_sha256": "3acd0355f37b240a16c0f4c8f93bd15d85154e5830098b448cb897e33951169f",
       "migration_bytes": 2739,
       "migration_sha256": "b4e03ffcb4e6cfd1f3b14e1567d65aabc2069f68653d9391886376d779b836d3"
     },
     "research/README.md": {
-      "current_bytes": 2900,
-      "current_sha256": "53d2b389c53b57f720cb8d0319748f0a0f66f0093b53ae93a8cc3382409b5cfc",
+      "current_bytes": 3101,
+      "current_sha256": "571b99827936a45a244ccb13514510f5c562a77e4329e176b6eafc05a1f2f561",
       "migration_bytes": 814,
       "migration_sha256": "71c146381eeadee9a1954d85de59d120527ab97cace3349c55ad4d73c1c6aa42"
     },
     "research/REORGANIZATION.md": {
-      "current_bytes": 2149,
-      "current_sha256": "ef1953697b0cf97228f575698441484bc06e667e89827978bc5e99b8756064f0",
+      "current_bytes": 2525,
+      "current_sha256": "d188bf79a18cfbf9c6a3e73afc2cde7ca6b2513659177442b1d02b8847a222dd",
       "migration_bytes": 2954,
       "migration_sha256": "57ba3b36d7aed1b9cb2c40519731acd29e9bb53963274eaa6cfc4f8d7a967c6f"
     },
     "research/reorganization_verify.py": {
-      "current_bytes": 4542,
-      "current_sha256": "5efc81a3828a2b79d832c21ea90cff09326df7492a46df5e1effe5a0ea8da9cf",
+      "current_bytes": 5066,
+      "current_sha256": "8907ff8e5bcce439a6bc3b9113b1189e9312bade2546584306cf6112d44ee26b",
       "migration_bytes": 2455,
       "migration_sha256": "dd652860bcec6ac4df88534b79042dbe55d1322aeff561023abcae002e5c14fa"
     },
@@ -52,10 +52,16 @@
       "migration_sha256": "f9dde43d812ca5598e5b3fe88c6435e6994059d0f770b86797685ad72ce3f1c1"
     },
     "research/v2/README.md": {
-      "current_bytes": 6938,
-      "current_sha256": "9ca8bb6013db4e039b9ae0934102c33fd606b5e0021673a542ffbe8b47aebf19",
+      "current_bytes": 6918,
+      "current_sha256": "faf6a2cb07070ac76693b1f58936f30ba0b12bccff45d0e203f3552564c6a1cc",
       "migration_bytes": 709,
       "migration_sha256": "8a8bfd96c8e237ad4f9bc94d1a67b3bd1abb478bdd31cfdcf89feda9694d4956"
+    },
+    "research/v2/docs/v2_h2_2_residual_assimilation_protocol.md": {
+      "current_bytes": 13810,
+      "current_sha256": "ae4eead1606933715f5e09b5a4d5ba654a38d396bab65e294fcd1bbee0e76795",
+      "migration_bytes": 13825,
+      "migration_sha256": "53d24b430a0144495c4c3fa669cac3ff41cd492f94a1071cb3b04fd8867efcfb"
     },
     "research/v3/README.md": {
       "current_bytes": 8891,

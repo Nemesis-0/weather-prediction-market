@@ -5,14 +5,16 @@ This repository contains three sequential research versions. Each version addres
 | Study | Data and evaluation | Main outcome | Detailed entry |
 |:--|:--|:--|:--|
 | **V1 — Static forecasts** | Historical Kalshi, 46 dates, 138 city-days; market-only vs. weather-augmented multiclass probabilities | No reliable incremental predictive or economic value after point-in-time correction | [V1 methods and findings](v1/README.md) |
-| **V2 — Forecast revisions** | Historical Kalshi / NOAA publication-aligned event study; 196 first-window and 179 later-window events | Neither window established reliable positive directional repricing | [V2 methods and findings](v2/README.md) |
+| **V2 — Forecast revisions** | Kalshi event study aligned to NOAA forecast archive timestamps; 196 first-window and 179 later-window events | Neither window established reliable positive directional repricing | [V2 methods and findings](v2/README.md) |
 | **V3 — Executable mechanisms** | Prospective IBKR / ForecastEx market observations and contract/settlement integrity controls | Study 1 frozen but unrun; Study 2 model route closed; no executable-alpha claim established | [V3 methods and findings](v3/README.md) |
 
 ## Reading paths
 
 **For research questions and findings:** [V1](v1/README.md) → [V2](v2/README.md) → [V3](v3/README.md).
 
-**For original specifications and evidence:**
+**For replication.** [Public diagnostics](diagnostics/README.md) include the effect of dropping a date, the role of forecast timing and a comparison of distributional forecasts across Chicago hours.
+
+**Original specifications and evidence**
 
 - V1: [predictive model specification](v1/docs/model_specification_pre_weather_results.md), [corrected scientific closure](v1/results/final/V1_FINAL_CLOSURE.md).
 - V2: [market-reaction protocol](v2/docs/v2_market_reaction_protocol.md), [later-window protocol](v2/docs/v2_h2_2_residual_assimilation_protocol.md), [final closure](v2/results/final/V2_FINAL_CLOSURE.md).

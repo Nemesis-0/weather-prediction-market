@@ -57,7 +57,7 @@ A positive estimate indicates price movement aligned with the weather revision i
 
 The first- and later-window tests are not interchangeable, and H2.2's endpoint was fixed before valid result inspection.
 
-[H2.2 frozen protocol](docs/v2_h2_2_residual_assimilation_protocol.md) · [Final H2.2 numerical summary](results/residual_assimilation/final_h22/V2_H2_2_FINAL_SUMMARY.txt)
+[Final H2.2 numerical summary](results/residual_assimilation/final_h22/V2_H2_2_FINAL_SUMMARY.txt) · [Recompute both windows](../diagnostics/README.md)
 
 ## Falsification and sensitivity checks
 

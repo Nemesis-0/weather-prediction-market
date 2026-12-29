@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="404" viewBox="0 0 920 404" role="img">
+<title>Temperature forecast scores by time in Chicago</title>
+<desc>Lower CRPS is better. M0 wins most mornings and only three evenings.</desc>
+<rect width="920" height="404" rx="12" fill="#f7f9f9"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#172e39">
+<text x="28" y="38" font-size="23" font-weight="bold">When does the forecast improve on the historical distribution?</text>
+<text x="28" y="69" font-size="16">Chicago time    ·    CRPS in °F    ·    Lower is better</text>
+<text x="738" y="69" font-size="16">M0 wins / 279 days</text>
+<text x="28" y="120" font-size="20">00–06</text>
+<rect x="132" y="89" width="488.26" height="17" fill="#006f68"/>
+<text x="629.26" y="104" font-size="16">3.9376</text>
+<rect x="132" y="113" width="499.88" height="17" fill="#a64a23"/>
+<text x="640.88" y="128" font-size="16">4.0313</text>
+<text x="815" y="121" text-anchor="middle" font-size="22">178</text>
+<text x="28" y="186" font-size="20">06–12</text>
+<rect x="132" y="155" width="369.78" height="17" fill="#006f68"/>
+<text x="510.78" y="170" font-size="16">2.9821</text>
+<rect x="132" y="179" width="423.81" height="17" fill="#a64a23"/>
+<text x="564.81" y="194" font-size="16">3.4178</text>
+<text x="815" y="187" text-anchor="middle" font-size="22">208</text>
+<text x="28" y="252" font-size="20">12–18</text>
+<rect x="132" y="221" width="147.85" height="17" fill="#006f68"/>
+<text x="288.85" y="236" font-size="16">1.1923</text>
+<rect x="132" y="245" width="117.69" height="17" fill="#a64a23"/>
+<text x="258.69" y="260" font-size="16">0.9491</text>
+<text x="815" y="253" text-anchor="middle" font-size="22">108</text>
+<text x="28" y="318" font-size="20">18–24</text>
+<rect x="132" y="287" width="151.12" height="17" fill="#006f68"/>
+<text x="292.12" y="302" font-size="16">1.2187</text>
+<rect x="132" y="311" width="9.76" height="17" fill="#a64a23"/>
+<text x="150.76" y="326" font-size="16">0.0787</text>
+<text x="815" y="319" text-anchor="middle" font-size="22">3</text>
+<rect x="28" y="363" width="17" height="17" fill="#006f68"/>
+<text x="52" y="378" font-size="17">Frozen model (M0)</text>
+<rect x="261" y="363" width="17" height="17" fill="#a64a23"/>
+<text x="285" y="378" font-size="17">Empirical distribution, same six-hour block in 2024–25</text>
+</g></svg>

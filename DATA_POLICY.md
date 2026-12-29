@@ -6,8 +6,8 @@ This repository publishes **research code, protocols, frozen study records, sele
 
 | Study | Market data | Non-market information | Reproducibility boundary |
 |:--|:--|:--|:--|
-| V1 | Historical Kalshi daily-maximum-temperature six-bucket contracts | NOAA/NBM NBS `TXN` / `XND`; source-verified publication timing | The 46-date public results and protocols are retained; full raw archives are not included |
-| V2 | Historical Kalshi hourly market candles | Sequential NOAA/NBM revisions with source-backed release times | Published event metrics, summary tables and frozen protocols are retained; full source archives are not included |
+| V1 | Historical Kalshi daily-maximum-temperature six-bucket contracts | NOAA/NBM NBS `TXN` / `XND`; availability checked against archived timestamps | The 46-date public results and protocols are retained; full raw archives are not included |
+| V2 | Historical Kalshi hourly market candles | Sequential NOAA/NBM revisions timed by the AWS mirror’s `Last-Modified` field as a proxy for public availability | Published event metrics, summary tables and frozen protocols are retained; full source archives are not included |
 | V3 | Prospective IBKR / ForecastEx contract metadata and observed quotes | Settlement specifications and available settlement-relevant weather state | Read-only source code, audit documents, schemas and deterministic tests are public; broker sessions and raw runtime streams are not |
 
 ## Point-in-time information integrity
