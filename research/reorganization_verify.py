@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the 2026 migration ledger, explicit later public-documentation revisions, links and V3 freeze adapter.
-
-The historical migration ledger is never overwritten to reflect newer prose.
-A separate allowlisted publication manifest authenticates revised presentation
-files while retaining the original 2026-11-12 post-migration hashes.
-"""
+"""Verify the migration ledger, documentation updates, links and V3 freeze manifest."""
 from pathlib import Path
 import hashlib
 import json
@@ -19,6 +14,7 @@ PUBLICATION_ALLOWLIST = frozenset({
     'research/v2/README.md',
     'research/v3/README.md',
     'research/shared/README.md',
+    'research/REORGANIZATION.md',
     'research/reorganization_verify.py',
 })
 
@@ -65,8 +61,7 @@ def verify(root: Path) -> None:
         check(rec['new_path'], rec['new_sha256'], rec['new_bytes'])
         if rec['byte_identical']:
             unchanged += 1
-            # This flag records byte-identity at the historical reorganization,
-            # not equality of a later reviewer-neutral public copy.
+            # Compare file hashes at the time of migration.
             historical_migration_sha = rec.get('pre_public_normalization_sha256', rec['new_sha256'])
             if historical_migration_sha != rec['original_sha256']:
                 raise RuntimeError(f'False historical byte-identical claim: {old}')
