@@ -22,8 +22,6 @@ The 95% block bootstrap interval for the difference between the two fitted model
 
 In Chicago, the documented settlement high was 79°F. The model tracked a separate station feed, which can differ from the settlement source. The two remaining positive margins after costs do not establish a profitable trade.
 
-[Recheck the estimates](research/diagnostics/README.md)
-
 ## When does the temperature model beat a simple forecast?
 
 On 208 of 279 mornings (06:00–12:00 Chicago time), the frozen model (M0) gave a lower distributional forecast error than a historical benchmark. It did so on just 3 evenings (18:00–24:00). By evening, the daily high has often already occurred, and the historical distribution puts much of its mass near zero remaining warming.
@@ -32,21 +30,17 @@ On 208 of 279 mornings (06:00–12:00 Chicago time), the frozen model (M0) gave 
 
 This exploratory comparison scores temperature forecasts. It cannot establish a trading return. Run `python3 -B research/diagnostics/time_blocks.py` to recompute the figure from [daily scores](research/diagnostics/daily_crps.csv). [Scoring method](research/diagnostics/README.md#time-of-day)
 
-## Which forecast was available at the decision time?
+## Which forecasts met the 10 a.m. cutoff?
 
-A forecast’s model cycle can precede its public release. An audit of publication times across 138 city-days identified four forecasts unavailable at 10 a.m. local time. The revised analysis used the latest eligible forecasts for those four cases. In the separate revision study, the AWS mirror timestamp approximates when traders could access each release. The estimates above reflect this retrospective correction.
-
-[Initial publication-time audit](research/v1/results/audits/v1_noaa_publication_timing_census.csv) · [Four corrected inputs](research/v1/results/audits/v1_weather_timing_correction_rows.csv)
-
-[Final corrected manifest](research/v1/results/audits/v1_final_corrected_manifest.txt)
+The Kalshi forecast comparison uses the NOAA archive’s `Last-Modified` timestamp to approximate when a forecast became public. On four of the 138 city-days, the selected forecast had an archive timestamp after 10 a.m. local time. The [correction table](research/v1/results/audits/v1_weather_timing_correction_rows.csv) lists the original forecast cycles and their replacements. The reported log losses use the corrected inputs. The 15 evaluation dates had already been examined when the correction was made.
 
 ## Studies and evidence
 
-| Study | Design | Results |
-|---|---|---|
-| [V1 · Forecast accuracy](research/v1/README.md) | Six-outcome conditional softmax models, rolling validation over 31 development dates, and a three-day moving-block bootstrap | [Corrected evaluation](research/v1/results/final/corrected_historical_summary.txt) |
-| [V2 · Forecast revisions](research/v2/README.md) | Two response windows with 196 and 179 eligible revisions, respectively, and a pre-publication placebo for the later window | [Later-window estimates](research/v2/results/residual_assimilation/final_h22/v2_h22_final_statistics.csv) |
-| [V3 · Settlement conditions](research/v3/README.md) | Prospective quote collection and a retrospective check against observed daily highs | [Settlement analysis](research/v3/docs/study2_closure.md) |
+| Study | Design |
+|---|---|
+| [V1 · Forecast accuracy](research/v1/README.md) | Six-outcome conditional softmax models, rolling validation over 31 development dates and a three-day moving-block bootstrap |
+| [V2 · Forecast revisions](research/v2/README.md) | Two response windows with 196 and 179 eligible revisions, respectively, and a pre-publication placebo for the later window |
+| [V3 · Settlement conditions](research/v3/README.md) | Prospective quote collection and a retrospective comparison with daily highs recorded by the settlement source |
 
 V3 also includes a protocol for testing consistency across adjacent temperature thresholds. Confirmatory data collection for that study never began. The quote analysis above comes from the separate settlement study.
 

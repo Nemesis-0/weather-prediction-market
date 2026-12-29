@@ -44,7 +44,7 @@ A positive estimate indicates price movement aligned with the weather revision i
 
 [Market-reaction study protocol](docs/v2_market_reaction_protocol.md) · [Published metrics](results/market_reaction/)
 
-**Date sensitivity.** Three events on 24 September 2026 account for 74.1% of the signed net numerator and 5.86% of the denominator. Omitting that date changes the H2.1 slope from +0.029570 to +0.008130. Opposing signed contributions can cancel. This calculation is distinct from the denominator concentration check in H2.2. [Recompute each omission](../diagnostics/README.md).
+**Date sensitivity.** Three events on 24 September 2026 account for 74.1% of the signed net numerator and 5.86% of the denominator. Omitting that date changes the H2.1 slope from +0.029570 to +0.008130. Opposing signed contributions can cancel. This calculation is distinct from the denominator concentration check in H2.2. [Recompute each omission](../diagnostics/README.md#how-much-does-one-date-matter).
 
 ### H2.2 — Later-window directional association
 
@@ -57,7 +57,7 @@ A positive estimate indicates price movement aligned with the weather revision i
 
 The first- and later-window tests are not interchangeable, and H2.2's endpoint was fixed before valid result inspection.
 
-[Final H2.2 numerical summary](results/residual_assimilation/final_h22/V2_H2_2_FINAL_SUMMARY.txt) · [Recompute both windows](../diagnostics/README.md)
+[Later-window estimates and intervals](results/residual_assimilation/final_h22/v2_h22_final_statistics.csv) · [Compare both windows](../diagnostics/README.md#revision-size-and-timing)
 
 ## Falsification and sensitivity checks
 

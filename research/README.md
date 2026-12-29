@@ -18,7 +18,7 @@ The [project overview](../README.md) summarizes the comparisons. Each study has 
 - V2: [market-reaction protocol](v2/docs/v2_market_reaction_protocol.md), [later-window protocol](v2/docs/v2_h2_2_residual_assimilation_protocol.md), [final closure](v2/results/final/V2_FINAL_CLOSURE.md).
 - V3: [structural pre-D0 protocol](v3/docs/study1_final_frozen_protocol.md), [settlement-aware Study 2 closure](v3/docs/study2_closure.md), [domain closure](v3/docs/weather_alpha_domain_closure_20261008.md).
 
-**Implementation** · [V1 code](v1/code/), [V2 code](v2/code/), [V3 code and tests](v3/code/), and [cross-study historical components](shared/README.md).
+**Implementation** · [V1 code](v1/code/), [V2 code](v2/code/), [V3 code and tests](v3/README.md#code-and-reading-guide), and [cross-study historical components](shared/README.md).
 
 ## Interpretation boundaries
 

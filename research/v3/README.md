@@ -70,7 +70,7 @@ At the 78°F threshold, the IEM/ASOS running high was 79°F. M0 used that high a
 
 On October 7, 2026, 19 polls at each of four NO thresholds (75–78°F) account for 76 of 78 positive rows in a single session of about nine minutes. The two YES rows at 79°F had a maximum remaining margin of about $0.001624 per contract. The [settlement replay](../diagnostics/README.md#replay-of-the-settlement-condition) was developed on this session. There is no independent profitability test.
 
-A [retrospective calibration check](../diagnostics/README.md) separates thresholds on opposite sides of the running high and compares M0 with a simple historical distribution.
+A [retrospective calibration check](../diagnostics/README.md#does-the-same-probability-mean-the-same-thing-on-both-sides-of-the-running-high) separates thresholds on opposite sides of the running high and compares M0 with a simple historical distribution.
 
 [Study 2 report](docs/study2_closure.md) · [M0 and evaluation code](code/study2/) · [Historical-data limitations](docs/study2_historical_backfill_contract.md)
 

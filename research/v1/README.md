@@ -41,11 +41,11 @@ The common regularization grid was `0.001, 0.01, 0.1, 1, 10`. Development used r
 
 ### Publication-time validity
 
-The original timing census describes the inputs before correction. Historical reconstruction still expects untracked inputs under `data/` and local outputs under `results/` at the repository root. The archived public tables can be inspected separately. The [corrected manifest](results/audits/v1_final_corrected_manifest.txt) identifies the files for the revised estimates.
+A model cycle identifies when a forecast was initialized. The [timing audit for all 138 city-days](results/audits/v1_noaa_publication_timing_census.csv) uses the NOAA archive’s S3 `Last-Modified` timestamp as a proxy for public availability. The archive does not establish when a trader first saw a forecast.
 
-A source-backed NOAA publication-timing census identified **four observations** for which the initially selected forecast was not publicly available before the frozen 10:00 AM decision time. Each was replaced mechanically with the latest source-verified available forecast; cities, dates, model family, selection grid, scoring and execution rules remained unchanged.
+Four original forecasts had timestamps after the 10 a.m. local cutoff. Each was replaced with the latest eligible forecast. The cities, dates, model family, selection grid, scoring and execution rules stayed fixed.
 
-The final record reports **zero remaining weather-availability violations** and **zero future market-snapshot violations** across 138 city-days. The corrected 15-date period is termed **corrected historical evaluation**, **not an untouched holdout**, because the original outcomes had previously been inspected.
+The final audit found no remaining forecast or market snapshot beyond its cutoff. Because the outcomes had already been inspected, the 15 evaluation dates constitute a **corrected historical evaluation**. The [corrected manifest](results/audits/v1_final_corrected_manifest.txt) identifies the files behind these estimates.
 
 [Timing correction protocol](docs/v1_source_timing_correction_protocol.md) · [Point-in-time implementation audit](docs/v1_point_in_time_implementation_audit.md)
 
@@ -82,13 +82,12 @@ The evaluation covers 15 dates in three cities. Its findings apply to this forec
 
 | Resource | Location |
 |:--|:--|
-| Final conclusion and manifest | [Final study report](results/final/V1_FINAL_CLOSURE.md) · [freeze manifest](results/final/V1_FINAL_MANIFEST.txt) |
+| Final records | [Freeze manifest](results/final/V1_FINAL_MANIFEST.txt) |
 | Model specification | [Frozen conditional-softmax specification](docs/model_specification_pre_weather_results.md) |
-| Timing and information validity | [Source timing correction](docs/v1_source_timing_correction_protocol.md) · [timing audit](results/audits/) |
 | Predictive and economic code | [Modeling and evaluation code](code/modeling/) |
 | Additional original methods | [V1 protocols](docs/) |
 | Published final tables | [Final results](results/final/) |
 
-**Reproduction boundary:** original raw market and NOAA archives are not publicly redistributed. The tracked repository provides scientific protocols, code and final audit/result outputs; see the [Data Policy](../../DATA_POLICY.md).
+Full historical reconstruction requires untracked raw inputs under `data/` and local outputs under `results/` at the repository root. The [data policy](../../DATA_POLICY.md) describes the limits of the public archive.
 
 [← Project overview](../../README.md) · [Research index](../README.md)
