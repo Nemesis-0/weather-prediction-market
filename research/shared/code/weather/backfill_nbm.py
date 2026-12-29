@@ -361,8 +361,8 @@ def main():
 
             time.sleep(0.25)
 
-        # If we loaded our own raw wrapper,
-        # extract the original API response.
+        # Cached records wrap the original API response.
+        # Extract it before reading the data rows.
         if "api_response" in payload:
             api_payload = payload[
                 "api_response"

@@ -102,8 +102,8 @@ def rule_source_hint(market: dict[str, Any]) -> str:
     """
     Heuristic only.
 
-    We do NOT treat this as final authoritative settlement metadata.
-    It is used to identify possible historical regime changes for audit.
+    The hint flags possible changes in settlement rules for review.
+    It cannot establish the official settlement source.
     """
     text = " ".join(
         str(market.get(field) or "")

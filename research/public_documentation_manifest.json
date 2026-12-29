@@ -22,14 +22,14 @@
       "migration_sha256": "71c146381eeadee9a1954d85de59d120527ab97cace3349c55ad4d73c1c6aa42"
     },
     "research/REORGANIZATION.md": {
-      "current_bytes": 2525,
-      "current_sha256": "d188bf79a18cfbf9c6a3e73afc2cde7ca6b2513659177442b1d02b8847a222dd",
+      "current_bytes": 2978,
+      "current_sha256": "2d846e187f99f49a9e9e40afef7665213b5d128f45af30f8fe8c0bdef6860724",
       "migration_bytes": 2954,
       "migration_sha256": "57ba3b36d7aed1b9cb2c40519731acd29e9bb53963274eaa6cfc4f8d7a967c6f"
     },
     "research/reorganization_verify.py": {
-      "current_bytes": 5066,
-      "current_sha256": "8907ff8e5bcce439a6bc3b9113b1189e9312bade2546584306cf6112d44ee26b",
+      "current_bytes": 5220,
+      "current_sha256": "37cf08b7301f5d8726ef1504e6a0dd46fd9a537dbcdb9d575182588196ceaf6a",
       "migration_bytes": 2455,
       "migration_sha256": "dd652860bcec6ac4df88534b79042dbe55d1322aeff561023abcae002e5c14fa"
     },
@@ -39,11 +39,29 @@
       "migration_bytes": 398,
       "migration_sha256": "076e7c99f93e025082db144cf855a3d643093b7b926050e4ab5b1a46abf39895"
     },
+    "research/shared/code/market/history_census.py": {
+      "current_bytes": 7375,
+      "current_sha256": "41d11460420e782df0ebfa27d74a0a0498ffceed5484bea974c6e3add9c68323",
+      "migration_bytes": 7393,
+      "migration_sha256": "2a13c6749a4c01fbf2ab5981013d7fcbeb98011ad1ec06140c23119bab111abb"
+    },
+    "research/shared/code/weather/backfill_nbm.py": {
+      "current_bytes": 15381,
+      "current_sha256": "fe1544b0379357d1c3f2915ec718792f9f9b15bc3fb6d56a5461d7f0e646d79b",
+      "migration_bytes": 15362,
+      "migration_sha256": "64820d65d56612ff6782a05daaf0e1769ec286426013a2f9fae0a38c302a8c90"
+    },
     "research/shared/docs/historical_documentation_guide.md": {
       "current_bytes": 4810,
       "current_sha256": "b7991f471648144e9842ddc93022c9d0b9b4724fde115f8bb7757ad7410fe54d",
       "migration_bytes": 5129,
       "migration_sha256": "0bc3fcaa136ba9c277be58bb2af889b58b51834aa1afb152d25459be54fcd056"
+    },
+    "research/shared/docs/research_protocol.md": {
+      "current_bytes": 12048,
+      "current_sha256": "b8d637178902fc9ead314ce32edd2aa45f41c9fdf86f696a149cc68729adbb66",
+      "migration_bytes": 12041,
+      "migration_sha256": "33bd120a4f3e584feacf70aaecae65be8db8b6603e9bdb79e8f6a4c4c12306ee"
     },
     "research/v1/README.md": {
       "current_bytes": 6308,

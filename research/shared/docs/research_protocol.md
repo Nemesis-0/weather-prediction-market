@@ -451,9 +451,7 @@ Research:
 
 ## 13. Research Contribution
 
-The project should not be framed as “I built a trading bot.”
-
-The research contribution is:
+The study traces how weather information enters a trading decision and measures its value after costs.
 
 ```math
 \text{meteorological information}
