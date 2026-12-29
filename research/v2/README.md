@@ -74,8 +74,6 @@ Because the historical market source uses **60-minute candles**, POST1 and POST2
 
 The integer forecast fields also limit resolution. Both `TXN` and `XND` changed by at most 1°F in absolute value in 180/196 first-window events and 164/179 later-window events. These account for 80.11% and 79.89% of the respective projection denominators. Estimating the effect of rounding would require unrounded forecasts for the same targets and release times.
 
-The heading on line 336 of the [frozen H2.2 protocol](docs/v2_h2_2_residual_assimilation_protocol.md) records an internal review request. See the [review history](../../DATA_POLICY.md#internal-research-review).
-
 ## Final conclusion
 
 The confidence intervals for both observation windows included zero. The 179 later-window events occurred on 45 dates. The bootstrap retained all 46 calendar dates to preserve the spacing between observations.

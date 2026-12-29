@@ -10,7 +10,7 @@ This study combines forecasts from NOAA’s National Blend of Models (NBM) with 
 - **Forecast revisions.** Among 179 eligible revisions, prices in the later observation window showed no clear tendency to move in the direction implied by the new forecast (β = −0.0281, 95% block bootstrap CI −0.0728 to +0.0336). With hourly prices and an archive timestamp as a proxy for publication, the exact response time is unknown.
 - **Observed temperatures.** One Chicago session produced 78 positive modeled margins after costs. Of these, 76 were repeated NO quotes at four nested thresholds already crossed on the settlement page. The model included a station high from another feed. It missed what the settlement page had already shown. Neither of the two remaining quotes establishes profitability.
 
-[Recheck the estimates](research/diagnostics/README.md) · [Sources and internal review](DATA_POLICY.md#internal-research-review)
+[Recheck the estimates](research/diagnostics/README.md)
 
 ## Which forecast was available at the decision time?
 
@@ -42,4 +42,4 @@ python -m pytest -q research/v3/tests
 python research/v3/code/cli/run_ibkr_capability_audit.py --help
 ```
 
-See the [data and review notes](DATA_POLICY.md) for source limitations, AI-assisted discussion of methods and the scope of internal review.
+See the [data policy](DATA_POLICY.md) for sources and limits on replication.
