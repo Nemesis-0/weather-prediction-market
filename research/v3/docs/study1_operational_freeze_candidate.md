@@ -106,13 +106,13 @@ operational reason, not because it changes opportunity counts.
 
 ## 7. Session window
 
-The prior architecture review proposed **09:00–17:00 America/New_York**.
+The initial proposal used **09:00–17:00 America/New_York**.
 
 This remains the candidate scientific window because it was proposed before
 strategy-result inspection. However, the shakedown directly validated two
 four-hour windows rather than one uninterrupted eight-hour window.
 
-The pre-registration adversarial review must explicitly decide whether:
+The final protocol must specify whether:
 
 1. the existing operational evidence is sufficient to retain 09:00–17:00 ET; or
 2. a narrower fixed window is required on operational grounds.
@@ -186,7 +186,7 @@ remain visible in the audit trail.
 - A scheduled date with material feed/session failure must remain disclosed.
 - Abort/retry rules must be frozen before confirmatory collection begins.
 
-The pre-registration review must finalize the exact threshold for a
+The final protocol must define the threshold for a
 "material" session failure and whether such a date remains in the primary
 denominator.
 
@@ -220,9 +220,9 @@ Close Study 1 rather than rescue it if:
 
 No post-result city, threshold, cadence, session-window, or cost-buffer rescue.
 
-## 15. Required adversarial pre-registration decisions
+## 15. Decisions required before the freeze
 
-Before final freeze, the reviewer must specifically attack and resolve:
+The protocol must resolve the following questions before collection.
 
 1. whether the two-session shakedown amendment is methodologically acceptable;
 2. whether 30-second polling is adequately justified;

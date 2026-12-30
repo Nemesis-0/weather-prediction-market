@@ -5,7 +5,7 @@
 REVISED PRE-RESULT FROZEN SPECIFICATION.
 
 This revision was made before inspection of any valid directional H2.2
-result, following an independent adversarial methodological review.
+result.
 
 The previous specification is archived as superseded.
 

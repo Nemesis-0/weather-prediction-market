@@ -16,4 +16,4 @@ Observed operational evidence:
 - broker `_updated` age/skew diagnostics were frequent, supporting their diagnostic-only treatment;
 - no basket cost, margin, opportunity flag, candidate selection, alpha, hypothetical fill, or PnL was computed or emitted.
 
-This closes the short acceptance gate. No additional Day-3 shakedown or acceptance rerun is required absent a new operational defect.
+The five-cycle test met the acceptance criteria. No additional shakedown or repeat test is required unless a new operational defect appears.

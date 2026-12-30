@@ -26,10 +26,8 @@ revisit them.
 
 ## Historical provenance
 
-Feasibility checks, amendments, internal review records, protocols and
-implementation specifications describe what was known at each stage.
-References to active work in earlier documents reflect their original dates.
-Detailed intermediate records for the structural and timing checks remain
-local. The [data policy](../../../DATA_POLICY.md#internal-research-review)
-explains the internal review labels. Original freeze hashes and current
-documentation hashes are recorded separately.
+The protocols, amendments and implementation notes describe each study at
+the time of writing. Earlier instructions refer to those dates. Detailed
+intermediate records for the structural and timing checks remain local.
+The original freeze hashes and current documentation hashes are recorded
+separately.

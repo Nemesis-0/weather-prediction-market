@@ -1,17 +1,17 @@
 {
   "baseline_commit": "74f672b",
   "schema_version": 1,
-  "scope": "Documentation updates since the November 2026 repository reorganization.",
+  "scope": "Public documentation, status messages, path mappings and integrity checks since the November 2026 reorganization.",
   "updated_files": {
     "DATA_POLICY.md": {
-      "current_bytes": 4537,
-      "current_sha256": "fd8e48b48b61048c216458b0df971f66e6eb5b01940c9924cb8fda6611590d82",
+      "current_bytes": 4177,
+      "current_sha256": "ce8e2dbd67620af455a08728365b2f6d7061d17bed77a48e1e452977033615fb",
       "migration_bytes": 3887,
       "migration_sha256": "5ef7312f95e868cc024e9e075ffdfb743e7e4f703a1637e41349a1451cc74624"
     },
     "README.md": {
-      "current_bytes": 5402,
-      "current_sha256": "1b4f79889ad8e95a252d7137eecc3752a528ceaa08b38fb9c6e774b516d7deb3",
+      "current_bytes": 5371,
+      "current_sha256": "f0aa51be1baaecb8bfa90a40552a750085f373582d2d96295a06be881640bd6e",
       "migration_bytes": 2739,
       "migration_sha256": "b4e03ffcb4e6cfd1f3b14e1567d65aabc2069f68653d9391886376d779b836d3"
     },
@@ -22,14 +22,14 @@
       "migration_sha256": "71c146381eeadee9a1954d85de59d120527ab97cace3349c55ad4d73c1c6aa42"
     },
     "research/REORGANIZATION.md": {
-      "current_bytes": 2978,
-      "current_sha256": "2d846e187f99f49a9e9e40afef7665213b5d128f45af30f8fe8c0bdef6860724",
+      "current_bytes": 3210,
+      "current_sha256": "d6e17488352a269a58910027e1a40a163392851a27ad73e09433cc8ba4902d93",
       "migration_bytes": 2954,
       "migration_sha256": "57ba3b36d7aed1b9cb2c40519731acd29e9bb53963274eaa6cfc4f8d7a967c6f"
     },
     "research/reorganization_verify.py": {
-      "current_bytes": 5254,
-      "current_sha256": "0bc3f89fe23cbb46c6495dc9604a7a3d4ed74ab5463a31e3e28edb990c70013d",
+      "current_bytes": 9065,
+      "current_sha256": "ec3a27fdff72bac1ce1ec3951a1bc0e84a391c8988fe8ef525ef1039e97bda6d",
       "migration_bytes": 2455,
       "migration_sha256": "dd652860bcec6ac4df88534b79042dbe55d1322aeff561023abcae002e5c14fa"
     },
@@ -52,8 +52,8 @@
       "migration_sha256": "64820d65d56612ff6782a05daaf0e1769ec286426013a2f9fae0a38c302a8c90"
     },
     "research/shared/docs/historical_documentation_guide.md": {
-      "current_bytes": 4810,
-      "current_sha256": "b7991f471648144e9842ddc93022c9d0b9b4724fde115f8bb7757ad7410fe54d",
+      "current_bytes": 4742,
+      "current_sha256": "7a4499083959f3f5cadc268f3d6e2147f383b7c04c94a45e9c87eeafa74a2874",
       "migration_bytes": 5129,
       "migration_sha256": "0bc3fcaa136ba9c277be58bb2af889b58b51834aa1afb152d25459be54fcd056"
     },
@@ -69,6 +69,36 @@
       "migration_bytes": 720,
       "migration_sha256": "f9dde43d812ca5598e5b3fe88c6435e6994059d0f770b86797685ad72ce3f1c1"
     },
+    "research/v1/docs/v1_final_corrected_closure.md": {
+      "current_bytes": 3519,
+      "current_sha256": "060bda7777d9387cf7a170e6aad4fc5a5e7af4a0d0c3f26349d95de7b5ec24af",
+      "migration_bytes": 3521,
+      "migration_sha256": "f65ad52ecd350c3ea4f5ed49257fe91a4cc5dfcac21b145f3c460d870f74290a"
+    },
+    "research/v1/docs/v1_source_timing_correction_protocol.md": {
+      "current_bytes": 1652,
+      "current_sha256": "ef93018aa99409c16f9bb44d3237987011e04cc5f4c60f61b36b81e14ab7da76",
+      "migration_bytes": 1630,
+      "migration_sha256": "952c1ed7ea653de8de8f94984da53f4423fa22ad25167dbb0b51f35d69d8c279"
+    },
+    "research/v1/results/final/README.md": {
+      "current_bytes": 447,
+      "current_sha256": "aea5f3a3b9fcfb0e33796a18f62eacb0c355532b0d2b2a42dc644c3971d72b92",
+      "migration_bytes": 496,
+      "migration_sha256": "4a12b55abfed212451a7fe5c06737840eb9f6677cffacf25e102002f64444b3e"
+    },
+    "research/v1/results/final/V1_FINAL_CLOSURE.md": {
+      "current_bytes": 4756,
+      "current_sha256": "e0d5ae4197173ff00a1aceebf2982c36fa28f03344ad57935c22420625a46f03",
+      "migration_bytes": 5027,
+      "migration_sha256": "adbae8d7cbd2d7d77b19f720ed2fc17a722cc0268c7090d577b4a58f2e2837f8"
+    },
+    "research/v1/results/final/V1_FINAL_MANIFEST.txt": {
+      "current_bytes": 2316,
+      "current_sha256": "512a7b6df12948b2b4defd00dde9a188d9a6fa24c9d41a492126fc709d3fd869",
+      "migration_bytes": 2213,
+      "migration_sha256": "df6b031283f1d0fbf7d76cbb13ea7dd41ec17804b79eeeac1afa0a3eef57418a"
+    },
     "research/v2/README.md": {
       "current_bytes": 6981,
       "current_sha256": "eab7830526a2a9c7b7c09987aad5169cde4e1b1869f8dbd18daf03fe1653874b",
@@ -76,22 +106,184 @@
       "migration_sha256": "8a8bfd96c8e237ad4f9bc94d1a67b3bd1abb478bdd31cfdcf89feda9694d4956"
     },
     "research/v2/docs/v2_h2_2_residual_assimilation_protocol.md": {
-      "current_bytes": 13810,
-      "current_sha256": "ae4eead1606933715f5e09b5a4d5ba654a38d396bab65e294fcd1bbee0e76795",
+      "current_bytes": 13750,
+      "current_sha256": "5a170cea2b790189f57ac37eab823b6bd79a4fd2f3b527153f811732d44f90fe",
       "migration_bytes": 13825,
       "migration_sha256": "53d24b430a0144495c4c3fa669cac3ff41cd492f94a1071cb3b04fd8867efcfb"
     },
+    "research/v2/docs/v2_hypothesis_design.md": {
+      "current_bytes": 6650,
+      "current_sha256": "72d85494882f9a5281570622839478a6de42061f21184daafb71c184d2cd1057",
+      "migration_bytes": 6666,
+      "migration_sha256": "af7b82aa6457709fee49ea0c92a3766a64db370e4524852d20b7a25f73d0642a"
+    },
+    "research/v2/results/final/V2_FINAL_CLOSURE.md": {
+      "current_bytes": 9107,
+      "current_sha256": "eddbb08d5abf9ef18d87a64c2076b21f6f647c603c5e7cfe8bda1db4d37ed1ad",
+      "migration_bytes": 11034,
+      "migration_sha256": "c5141b6ba594a8c260c641258bf0cbf331c82d6ffd25dc41749e4461aadf1c23"
+    },
     "research/v3/README.md": {
-      "current_bytes": 8971,
-      "current_sha256": "7d9d0aea9a67ed3a8ba9b63330f990bb4a4e44f6d099a711d6b02939af153a1c",
+      "current_bytes": 8947,
+      "current_sha256": "0d3cb5a97933ea10f4c7ab9a92cdb35d7e63e757279e155c57470d95acbd6ced",
       "migration_bytes": 992,
       "migration_sha256": "feb121fa3947a3564ebc416e725105250e046805d6a1472a4d4fb509001dcc83"
     },
+    "research/v3/code/cli/build_study2_support_calibration.py": {
+      "current_bytes": 2574,
+      "current_sha256": "b1e6ab8ddbf18b05f196e10d055c3c981263f8020ce959d2fa1c5c7785e0c32b",
+      "migration_bytes": 2580,
+      "migration_sha256": "d3c7c6d76ade2b78db0cd3c31b98cabc5b762ce810d418983cb8100bc852801a"
+    },
+    "research/v3/code/cli/fit_study2_m0_pre_eval.py": {
+      "current_bytes": 2327,
+      "current_sha256": "64317a74973adc874ff139c38b74918d58e03f5381d939eebd1ac614c9ab8887",
+      "migration_bytes": 2334,
+      "migration_sha256": "cee944243796801302daa65b16d1b6a4dd5d12c4667f282dc2ec55bbf2d6e251"
+    },
+    "research/v3/code/study2/economic_kill.py": {
+      "current_bytes": 28360,
+      "current_sha256": "6428d6ccbdf695d5d1bd35187363766b06b30143b11748ca549602ae2b365454",
+      "migration_bytes": 28439,
+      "migration_sha256": "847af9d1dbc652fa64e0f180a049c6482d6b211aee960cf3ba503cf5e0fd3a86"
+    },
+    "research/v3/code/study2/m0_evaluate.py": {
+      "current_bytes": 19136,
+      "current_sha256": "57ba6359da820fe4939c4c6707a26d109d56233d417ce9d0842159bb1c9435d8",
+      "migration_bytes": 19188,
+      "migration_sha256": "335beeac6617ce67d757229f68a856017a22e76d41a342a5d06a3f43136d2e2f"
+    },
+    "research/v3/code/study2/support_calibration.py": {
+      "current_bytes": 16683,
+      "current_sha256": "9ac834f4c82635af7039b74ba3ba773db41560b6393d4ecf6c09d745584ef512",
+      "migration_bytes": 16709,
+      "migration_sha256": "408d8382206ac0a1e297e14b9236dd1eccf9274c6e14d598ada20bacb06b656f"
+    },
+    "research/v3/configs/study1_reorg_runtime_manifest.json": {
+      "current_bytes": 3220,
+      "current_sha256": "0c4ab353d646285576c3b64c2436c341d6bc9b818482701fe6a94638d01c2b3e",
+      "migration_bytes": 3222,
+      "migration_sha256": "7ad2de5cd8cead4cafa0d3b3d68beabdba44738a455edc71bd149cab686b469a"
+    },
     "research/v3/docs/README.md": {
-      "current_bytes": 1689,
-      "current_sha256": "732dd55463f0d4e28ee324d8df74f104ae422fb287edad3c83e7cfb893ce10e5",
+      "current_bytes": 1509,
+      "current_sha256": "2d77385711933da49fa03aa7a0bcec21a3ab1eb98479c845348ab65899ccf059",
       "migration_bytes": 2724,
       "migration_sha256": "4e9dbbc950b3dc408add744b3af3d71c151d7456b41a5f0996228b85f1d0251b"
+    },
+    "research/v3/docs/research_charter.md": {
+      "current_bytes": 13961,
+      "current_sha256": "478f120ac23d0b152346b88fbd6ddf3683eb26e5d42bb4ec1cf159fcd44eabc5",
+      "migration_bytes": 14214,
+      "migration_sha256": "65bd47c3e68feb7202af3990360b4559d2703334842a0a8678df57542554eb55"
+    },
+    "research/v3/docs/study1_acceptance_pass_2026-10-06.md": {
+      "current_bytes": 909,
+      "current_sha256": "bba3617969e7401c4bfb45a503cd70069cf36eac7e0cd0f4b0d8d37191cc56fd",
+      "migration_bytes": 902,
+      "migration_sha256": "ecb0a4fe5e5725ab8281b426eada6021bd2179be3741f9c98f24b55d2209034a"
+    },
+    "research/v3/docs/study1_acceptance_resolution_2026-10-06.md": {
+      "current_bytes": 3085,
+      "current_sha256": "14c8dc4a6877c210245e2acc6e36597d6cf30756726ec0fb8f4295cb1e56781b",
+      "migration_bytes": 3051,
+      "migration_sha256": "6405a98a701aa3cb5e90b811c36f1e87a13ddc43ce339371dd882f0a81c93c80"
+    },
+    "research/v3/docs/study1_final_frozen_protocol.md": {
+      "current_bytes": 7927,
+      "current_sha256": "111636930c3c97feb9c846bfb5125cba2580a86b106b28dc8616041468797fb0",
+      "migration_bytes": 8174,
+      "migration_sha256": "3b0cd02ed30ef39300c25744bae373c7a660bb8d00e328fbee972bf4b5e0dfe3"
+    },
+    "research/v3/docs/study1_input_validation_2026-10-06.md": {
+      "current_bytes": 5539,
+      "current_sha256": "7235a13686c265cbbf1356f2b1b97a415c84a03518e4f14c61542da097d35ba2",
+      "migration_bytes": 6089,
+      "migration_sha256": "c2a185cdfa0ffd05898c8d6b92f6bdbeea555b140b3db7a7813be835cd51c4e4"
+    },
+    "research/v3/docs/study1_operational_freeze_candidate.md": {
+      "current_bytes": 8599,
+      "current_sha256": "0dc5565231f0eb3b74b42678e3660c784eafab15d6b79f859770734e2eec92b2",
+      "migration_bytes": 8674,
+      "migration_sha256": "c0c4bc0450d213285e805b2cb28c9f73fd1ac333ce3e103ed17d1732e9d93814"
+    },
+    "research/v3/docs/study1_prefreeze_requirements_2026-10-05.md": {
+      "current_bytes": 3590,
+      "current_sha256": "13f649c361573fd820c9fe57a8516595372c6a07f5fac7767c95ffdf9d8f0e7c",
+      "migration_bytes": 3875,
+      "migration_sha256": "c01b0f44ebeb4a7a947ab4d73ff513240c3dd404bdaaa91e9edff5a11675fda2"
+    },
+    "research/v3/docs/study1_protocol_fixes_2026-10-06.md": {
+      "current_bytes": 4134,
+      "current_sha256": "b4ddeaf76d1e25ee94b61f8941be8dfe70d3c6e76e200165eba5d28d79d54f6d",
+      "migration_bytes": 4518,
+      "migration_sha256": "e1813fd5e0631f2e8bbc298a27d79e08c1b28213c6155b92e71b9773d50750ba"
+    },
+    "research/v3/docs/study1_shakedown_amendment_2026-10-05.md": {
+      "current_bytes": 2901,
+      "current_sha256": "f7ed48c2ed21ed2fe15c23b68ffc985ee39122ccb9eee1db9f570bd7e35f9e1f",
+      "migration_bytes": 2964,
+      "migration_sha256": "6b4533122234b52f8b8d0ecf48faf4a08b60c3f56ee62e7f2d57b746fb84473a"
+    },
+    "research/v3/docs/study1_structural_consistency_pre_freeze.md": {
+      "current_bytes": 7726,
+      "current_sha256": "63717a7ebced4a899ac955fbed60ae64dce22d3fb5143e672c77e66793c87b31",
+      "migration_bytes": 7785,
+      "migration_sha256": "173ef5c09a0039381f3820d39a958cfd879f72c0dd78f6acac2f5ebefcfb62d3"
+    },
+    "research/v3/docs/study2_closure.md": {
+      "current_bytes": 4036,
+      "current_sha256": "303f2f0be0f6b798c67f37b5af068d2b613c983e9d36f4331a4417a9db0b602e",
+      "migration_bytes": 4408,
+      "migration_sha256": "2105d81c8e4c61d7fd88b6d8caa9121e3fcf1c82fd149d3b6bec0589aeda2529"
+    },
+    "research/v3/docs/study2_economic_kill_contract.md": {
+      "current_bytes": 5558,
+      "current_sha256": "885713f6a5f48e7dc956e94d1a186478abed24bc47710bd6c5e81f2b536f3e32",
+      "migration_bytes": 5516,
+      "migration_sha256": "230dec3a72081e1bad89c588b3944a8413cf2d0c5b86184eddc5042f0448ed84"
+    },
+    "research/v3/docs/study2_historical_backfill_contract.md": {
+      "current_bytes": 2858,
+      "current_sha256": "36f5bcc2304fef68196c92e5ac6b3f8fbcdb839b95a69d0a2508956a1f6bb7fd",
+      "migration_bytes": 3133,
+      "migration_sha256": "21185b1eb86eae775be378af8bddb1816bbe3d88cde54e382959347387c9c742"
+    },
+    "research/v3/docs/study2_kmdw_pre_freeze_feasibility.md": {
+      "current_bytes": 4773,
+      "current_sha256": "866ebe5705941d16c17407085a0e1075258fc23fa906c7b1136e16e83db1a702",
+      "migration_bytes": 4776,
+      "migration_sha256": "32af5db7aa0e6899e48be8426658c39b5d11715129af72961df95eae6162189f"
+    },
+    "research/v3/docs/study2_m0_evaluation_contract.md": {
+      "current_bytes": 3410,
+      "current_sha256": "45e47359f25292b8ece99d02466fea94334f2dccbf01f794e4f69a029c73e19e",
+      "migration_bytes": 3437,
+      "migration_sha256": "fc850e36f8f47837eb0bfbcac8fc32a02473bbd75fabd15726398f3ac27c98e5"
+    },
+    "research/v3/docs/study2_m0_protocol.md": {
+      "current_bytes": 4293,
+      "current_sha256": "db704596ed3383a20153dae89f8f1b97c467d0710a19e0fd397cfc75ece1332e",
+      "migration_bytes": 4352,
+      "migration_sha256": "b3689aa37c6af072352256edca8c4784ce58464823918383c86af6f1fda6bda7"
+    },
+    "research/v3/docs/study2_model_ready_contract.md": {
+      "current_bytes": 3059,
+      "current_sha256": "77adf5e865ab0ce4ef034c39b55d55e7cf92e139e934e654a592653db17f2176",
+      "migration_bytes": 3297,
+      "migration_sha256": "e51b2216cc5864ce79333b4743664d84e6e9b3a91b77d0a9edad33a410d84fb6"
+    },
+    "research/v3/docs/study2_support_calibration_contract.md": {
+      "current_bytes": 3723,
+      "current_sha256": "33b243af655e1235bc082f98b478439b2ca34cbe501a2baa36e163ffe45e6745",
+      "migration_bytes": 3739,
+      "migration_sha256": "148101832e5ae829c3e342899f45548027b1eeef9a6a8d38b1611df061aa2593"
+    },
+    "research/v3/docs/weather_alpha_domain_closure_20261008.md": {
+      "current_bytes": 9933,
+      "current_sha256": "5720ca26e9a8daa18d3bfe7beeb638b8b7c62f3a83ca34deb0928b89f27b5751",
+      "migration_bytes": 9979,
+      "migration_sha256": "4dc996f9253dab2508abcb3819d9b256cac8a1e6f3e50e1a1c5f96b76c11f43e"
     }
   }
 }

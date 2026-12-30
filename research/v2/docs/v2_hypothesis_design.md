@@ -4,8 +4,8 @@ Design date: 2026-09-30
 
 V1 is closed.
 
-V2 is a new study and must not be interpreted as a post-hoc rescue of the
-V1 static TXN/XND specification.
+V1 evaluated a fixed TXN/XND forecast. V2 examines price changes after
+forecast revisions.
 
 All 46 historical TWC-regime dates already examined in V1 are considered
 DEVELOPMENT data for V2.

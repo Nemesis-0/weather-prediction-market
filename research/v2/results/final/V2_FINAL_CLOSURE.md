@@ -4,13 +4,8 @@
 
 **CLOSED**
 
-V2 is closed as a completed historical-development study.
-
-No additional historical analysis is required for scientific closure.
-
-The frozen historical sample must not be reopened, retuned, subset-searched,
-or extended in order to obtain statistical significance or trading
-profitability.
+V2 used historical development data. The estimates below use the frozen
+sample and specification.
 
 ---
 
@@ -407,102 +402,24 @@ V2 tests only the frozen historical design described above.
 
 # 11. Descriptive subgroup results
 
-By-city and by-transition estimates remain descriptive only.
-
-No subgroup may redefine the primary V2 conclusion.
-
-In particular, the positive prev18Z->00Z point estimate is not a new
-confirmatory result.
-
-No additional historical city, transition, timing-window, or event-subset
-search will be conducted to rescue significance.
+The city and transition estimates are descriptive. The positive
+prev18Z->00Z estimate does not establish a response for that transition.
+The primary comparison uses all eligible events. The frozen sample remains
+closed to further subgroup, timing-window or threshold selection.
 
 ---
 
-# 12. Economic / trading analysis
+# 12. Economic interpretation
 
-A historical H3 trading analysis is not required for closure of V2.
-
-Because the frozen historical information-assimilation hypothesis was not
-reliably supported, V2 will not be extended with post-hoc:
-
-- trading thresholds
-- holding-period selection
-- executable-side optimization
-- city selection
-- transition selection
-- timing-window selection
-
-solely to search for historical profitability.
-
-Any future executable-alpha study must be treated as a new, separately frozen
-research design.
-
-Preferably it should use prospective and higher-resolution market data.
+The estimates did not establish a reliable directional response.
+The study ended without a historical H3 trading test. Evaluating a trading
+rule would require a separate design specifying the contracts, thresholds,
+holding periods and executable prices in advance.
 
 ---
 
-# 13. Independent adversarial review
+# Conclusion
 
-After the H2.2 result and all mandatory diagnostics were frozen, an independent
-post-result adversarial methodological review was conducted.
-
-Final verdict:
-
-    A — scientifically close H2.2 / V2 as currently interpreted.
-
-The review found:
-
-- the revised primary estimand scientifically acceptable
-- the moving-block bootstrap structure acceptable for the limited claim
-- the null interpretation appropriate
-- no mandatory additional analysis before closure
-- subgroup rescue analysis inappropriate
-- historical H3 economics unnecessary for V2 closure
-
----
-
-# 14. Research-integrity rule
-
-V2 is permanently closed.
-
-The frozen historical sample will not be reopened or retuned based on the
-observed results.
-
-The workflow followed was:
-
-    plausible hypothesis
-        ->
-    pre-result specification
-        ->
-    point-in-time reconstruction
-        ->
-    implementation audit
-        ->
-    adversarial review
-        ->
-    frozen test
-        ->
-    mandatory falsification diagnostics
-        ->
-    independent post-result review
-        ->
-    scientific closure
-
-The null result is retained as the valid research result.
-
----
-
-# FINAL STATUS
-
-**V2 CLOSED**
-
-Final scientific statement:
-
-> Under the frozen historical V2 specification, public NBM TXN/XND forecast
-> revisions did not show reliable evidence of a stable delayed directional
-> assimilation pattern in NYC, Chicago, and Denver Kalshi daily
-> maximum-temperature markets using hourly market data.
-
-Future work, if undertaken, must begin as a new study rather than as a rescue
-analysis of V2.
+Under the frozen historical V2 specification, the hourly Kalshi data for
+New York City, Chicago and Denver showed no reliable evidence of a stable
+delayed price response to public NBM TXN/XND forecast revisions.

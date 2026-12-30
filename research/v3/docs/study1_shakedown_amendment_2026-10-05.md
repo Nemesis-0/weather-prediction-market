@@ -60,8 +60,8 @@ explicit missingness, rule/schedule metadata, and gap detection.
 A third four-hour run would add another operational observation but is not
 required to establish the already-demonstrated long-run collector behavior.
 
-The project therefore advances to protocol reconciliation and pre-registration
-freeze review rather than extending shakedown by default.
+The two sessions conclude the shakedown. The next stage specifies the
+operational protocol.
 
 ## 5. What this amendment does not establish
 
@@ -76,4 +76,4 @@ This amendment does **not** establish:
 - validity of any final fee/slippage model.
 
 Those items remain governed by the operational-freeze candidate and the
-subsequent adversarial pre-registration review.
+final preregistered protocol.

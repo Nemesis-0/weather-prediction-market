@@ -108,8 +108,8 @@ regime.
 
 ## Next stage
 
-After this policy is reviewed and frozen, implement the fast executable-price
-economic kill test using:
+The executable-price screen requires a frozen support policy and the following inputs.
+
 - fresh executable ask;
 - verified fee;
 - pre-frozen execution reserve;

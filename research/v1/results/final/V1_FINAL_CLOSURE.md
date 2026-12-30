@@ -6,12 +6,8 @@ Final closure date: 2026-09-30
 
 **CLOSED — completed negative study**
 
-Independent adversarial Checkpoint 1b judgment:
-
-**A — V1 can now be closed.**
-
-V1 must not be retuned, rescued, extended, or reopened in response to its
-results.
+The original specification remains fixed. Subsequent analyses require a
+separate study design.
 
 ---
 
@@ -77,7 +73,7 @@ The following remained frozen:
 - fee treatment
 - execution-stress rules
 
-The original pre-correction state is preserved at:
+The original files were archived locally and are absent from this release.
 
     archive/v1_pre_source_timing_correction
 
@@ -228,22 +224,7 @@ uncertain to establish economic edge.
 
 ## Historical terminology
 
-The original 15-date period must not be called an untouched holdout.
-
-Correct terminology:
-
-    corrected historical evaluation
-
-Any legacy `historical_holdout` labels remaining in computational source
-artifacts are implementation-era identifiers only.
-
-Canonical final-report copies use corrected terminology.
-
----
-
-## V1 research status
-
-V1 is permanently closed.
-
-Any subsequent work must be explicitly labeled as a new hypothesis and
-new study version rather than an extension or rescue of V1.
+The timing correction followed inspection of the 15 evaluation dates.
+The corrected historical evaluation therefore reuses those dates.
+The name `historical_holdout` in earlier calculation files refers to that
+same period. The corrected estimates are the final V1 results.

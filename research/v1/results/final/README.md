@@ -1,22 +1,10 @@
-# Canonical Final V1 Results
+# Final V1 results
 
-This directory contains the canonical reporting layer for the completed
-V1 weather prediction-market study.
+`V1_FINAL_CLOSURE.md` reports the estimates after replacing four forecasts
+that missed the cutoff. The 15 evaluation dates had already been examined when the
+timing issue was identified.
 
-Use these files for final interpretation.
-
-The corrected 15-date period is called:
-
-    corrected historical evaluation
-
-It is not an untouched holdout.
-
-Primary closure document:
-
-    V1_FINAL_CLOSURE.md
-
-Pre-correction results are preserved separately under:
-
-    archive/v1_pre_source_timing_correction/
-
-V1 is closed and must not be retuned or rescued.
+The original local archive `archive/v1_pre_source_timing_correction/` is
+excluded from this release. `V1_FINAL_MANIFEST.txt` lists paths and hashes
+from the original layout. The corrected tables in this directory are the
+final V1 results.

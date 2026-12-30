@@ -63,4 +63,4 @@ python -B research/diagnostics/test_screen_rows.py
 python research/v3/code/cli/run_ibkr_capability_audit.py --help
 ```
 
-The [data policy](DATA_POLICY.md) describes the sources, limits on replication and internal review process.
+See the [data policy](DATA_POLICY.md) for sources and limits on replication.

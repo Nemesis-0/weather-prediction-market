@@ -45,7 +45,7 @@ Because 2026-09-24 belongs to the previously opened historical holdout,
 the corrected historical evaluation must no longer be described as an
 untouched holdout. It is a corrected historical evaluation.
 
-The original pre-correction state is preserved at:
+The original inputs were archived locally outside the public repository.
 
     archive/v1_pre_source_timing_correction
 

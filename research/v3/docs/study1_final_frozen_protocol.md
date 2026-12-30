@@ -4,10 +4,10 @@ Status: **FINAL FROZEN ON COMMIT; confirmatory collection has not started at the
 
 Freeze parent: `b698f85`.
 
-The strategy-blind live acceptance run `20261006T151123Z` passed with 160/160
-planned adjacent-pair checks completed and zero structural failures. The final
-Independent Review gate then identified three implementation defects. Those defects are
-resolved before this freeze; see `study1_independent_review_final_gate_resolution_2026-10-06.md`.
+The strategy-blind run `20261006T151123Z` completed all 160 planned
+adjacent-pair checks. Quotes were eligible in 62 checks and unavailable
+in 98. There were no structural failures. Three implementation defects
+were corrected before the freeze (see `study1_protocol_fixes_2026-10-06.md`).
 No basket cost, opportunity count, alpha, hypothetical fill, or PnL was
 inspected before this freeze.
 
@@ -54,7 +54,7 @@ fingerprints must be identical after removing threshold itself. Only adjacent
 thresholds in that complete verified target-date ladder are evaluated.
 
 The audited ForecastEx Daily Temperature Terms PDF is frozen in-repo at
-`docs/v3/legal/DailyTemperatureTermsandConditions_2026-10-06.pdf`, SHA256
+`research/v3/docs/legal/DailyTemperatureTermsandConditions_2026-10-06.pdf`, SHA256
 `226826cb5d64cddc52c86b99a2e908f25ba48aa431f6c9ffe2c30e55731db511`.
 Each daily run must retrieve the contract terms URL and obtain the same hash.
 A verified semantic or terms-version mismatch closes the study; it is not an
@@ -97,16 +97,14 @@ confirmation. This is quote re-observation, not proof of simultaneous fills.
 ## Frozen cost model
 
 For each leg, use the higher displayed ask across the two qualifying
-observations. Add two exchange fees at $0.01/contract, broker fee $0.00/contract
-under the frozen direct-client schedule attestation, one $0.01 tick reserve per
-leg, and a fixed 5% annual conservative funding stress through scheduled payout.
-Round total cost upward to the next cent. Qualification requires frozen total
-cost **<= $0.99**. These buffers are pre-result assumptions, not claimed upper
-bounds on real execution loss or actual capital cost.
+observations. The IBKR direct-client schedule checked on 2026-10-06
+provides the assumed $0.00 broker commission and $0.01 exchange fee per
+contract. Add a $0.01 tick reserve per leg and a fixed 5% annual funding
+stress through scheduled payout. Round total cost upward to the next cent.
+Qualification requires frozen total cost **<= $0.99**.
 
-The user attested before freeze that the account was opened directly through
-IBKR's website and is not known to be under an introducing broker/advisor.
-Actual account fees are still re-verified before any later micro-live phase.
+These assumptions do not bound execution losses or actual capital costs.
+Actual fees must be verified before any later micro-live phase.
 
 ## Daily health and denominator
 

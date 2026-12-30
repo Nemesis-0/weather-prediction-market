@@ -4,7 +4,7 @@ Closure date: 2026-09-30
 
 ## Status
 
-V1 is complete subject to final independent post-correction review.
+The corrected historical evaluation is complete.
 
 A source-backed NOAA publication-timing audit discovered four city-days
 where the originally selected 12Z NBS forecast had not yet been publicly
@@ -24,7 +24,7 @@ execution-stress rule was changed.
 - Chicago 2026-09-24: 12Z -> 00Z
 - Denver 2026-09-24: 12Z -> 06Z
 
-The original contaminated state remains archived under:
+The original inputs were archived locally outside the public repository.
 
     archive/v1_pre_source_timing_correction
 

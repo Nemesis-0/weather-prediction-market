@@ -110,9 +110,8 @@ conservative probability edge over real executable ForecastEx asks.
 Final status: **CLOSED / CURRENT M0 ECONOMIC ROUTE KILLED**.
 
 The first admissible ready-window economic screen contained 78 apparent
-positive rows. An adversarial settlement-state review found that 76 of those 78
-rows were inconsistent with already-observed Weather Underground settlement-
-source state. Only two diagnostic positive rows remained, both YES 79°F, with a
+positive rows. For 76 of those 78 quotes, the high already displayed by
+Weather Underground exceeded the contract threshold. Only two diagnostic positive rows remained, both YES 79°F, with a
 maximum reported remaining margin of approximately `$0.001624` per contract.
 
 The model route was closed rather than retuned.

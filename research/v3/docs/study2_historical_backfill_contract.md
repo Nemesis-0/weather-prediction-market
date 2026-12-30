@@ -2,9 +2,8 @@
 
 ## Status and boundary
 
-This document governs the bulk historical source-construction stage after
-Independent Review Gate #1 GO and after the bounded 8-date historical source-feasibility
-probe passed.
+This document specifies bulk historical data collection after the eight-date
+source feasibility probe passed.
 
 This stage is **pre-model**. It does not authorize probability inference,
 economic conclusions, candidate selection, order-lifecycle work, or live
@@ -35,8 +34,6 @@ Every date-level record must preserve:
 - raw bytes and SHA256,
 - the explicit historical-vintage limitation,
 - `original_settlement_time_vintage_reconstructed = false`.
-
-This limitation is an explicit Gate #2 review item.
 
 ## Date census
 
@@ -80,10 +77,7 @@ It must **not** substitute that maximum for `M_D^WU`.
 The quantity `M_D^WU - max(IEM temperature)` may be negative, zero, or positive.
 No lower-bound assumption is imposed.
 
-## Gate #2 boundary
+## Before fitting M0
 
-Bulk backfill and later model-ready construction may proceed until the dataset
-is complete enough to fit M0.
-
-Before treating any M0 performance or probability as scientific evidence, stop
-and submit the historical/model-ready dataset to Independent Review Gate #2.
+Historical coverage and the model-ready inputs must be documented before
+any M0 estimates can be interpreted.

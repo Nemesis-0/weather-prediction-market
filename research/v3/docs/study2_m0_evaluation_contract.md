@@ -8,7 +8,7 @@ values with the frozen M0.
 
 ## Preconditions
 
-- Gate #2 = GO.
+- The pre-model data contract is frozen.
 - M0 implementation/protocol is committed and pushed.
 - 2024 fit and 2025 calibration artifacts exist from the pre-evaluation run.
 - Pre-evaluation summary records zero 2026 feature values used and zero 2026
@@ -92,12 +92,13 @@ Whatever the result:
   grid based on validation performance;
 - do not substitute a more complex model to rescue a weak result.
 
-The next step is interpretation plus support/calibration review. Economic value
-is a separate question and remains unauthorized until that review is complete.
+Economic evaluation requires a separate protocol after assessment of model
+support and calibration.
 
 ## Carried limitations
 
-The Gate #2 caveats remain:
+The data limitations still apply.
+
 - historical METAR issue time is only an availability proxy;
 - COR publication timing is not proven point-in-time;
 - historical WU settlement-time page vintage is not reconstructed;

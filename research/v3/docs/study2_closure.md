@@ -19,7 +19,7 @@ It does **not** claim that:
 - V3 as an umbrella project is closed;
 - V1/V2 or V3 Study 1 should be reopened.
 
-## Gate #3 outcome
+## First eligible session
 
 The first admissible post-fix ready-window economic screen produced:
 - 440 total quote rows;
@@ -39,20 +39,17 @@ The largest apparent candidate was:
 - conservative NO probability: 0.6998210499699585;
 - reported margin: $0.6598210499699585 per contract.
 
-Independent Review Gate #3 returned **NO-GO**.
-
-The decisive blocker was not quote mapping, arithmetic, or the frozen cost formula.
-The blocker was an omitted point-in-time settlement-source state:
-before the largest candidate quote, the same-day KMDW WU Daily Observations page
+The screen omitted information already available from the settlement source.
+Before the largest candidate quote,before the largest candidate quote, the same-day KMDW WU Daily Observations page
 had already displayed 79°F observations. For a contract whose YES event is
 final daily maximum > 78°F, the current M0 still assigned a low YES probability
 because it did not condition on the already-observed WU settlement-source state.
 
-Therefore the large apparent NO edge was not credible executable alpha.
+The reported NO margin therefore overstated the evidence for a trading opportunity.
 
 ## Diagnostic settlement-state overlay
 
-A diagnostic-only overlay was applied to the already-screened Gate #3 session.
+The diagnostic uses the same session and the same 440 quote rows.
 
 Rule:
 if the already-known WU daily maximum was greater than a contract threshold,
@@ -80,22 +77,16 @@ economic protocol or validate the remaining two rows.
 
 ## Closure decision
 
-The current M0 route is closed because:
-1. Gate #3 returned NO-GO on the first apparent positive executable candidate;
-2. 76/78 apparent positive rows (97.4%) were explained by one settlement-state
-   misspecification;
-3. the maximum surviving diagnostic margin was only about $0.001624/contract and
-   lacked independent prospective confirmation;
-4. repairing, revalidating, and modeling settlement-source revision risk is not
-   justified by the remaining economic signal under the project's current
-   alpha-search objective.
+Of 78 apparently positive quotes, 76 (97.4%) concerned four thresholds
+that the recorded high had already crossed. The two remaining quotes had
+a maximum modeled margin of about $0.001624 per contract and no independent
+prospective confirmation. This evidence did not justify a new model of
+settlement-source revisions.
 
 No further M0 retuning, calibration repair, support widening, settlement-guard v2
 development, or fresh Study 2 economic screening is authorized under this closed route.
 
 ## Scientific interpretation
-
-The failure is specific and informative:
 
 An ASOS-only residual model can be predictively reasonable while still being
 insufficient for settlement-aware trading if it omits point-in-time information
@@ -113,8 +104,7 @@ The following remain reusable for future V3 work:
 - WU snapshot / settlement-source archival;
 - provenance and raw-evidence handling;
 - fee / reserve accounting;
-- support / calibration infrastructure;
-- Gate-based adversarial audit workflow.
+- support / calibration infrastructure.
 
 ## Frozen outcome
 

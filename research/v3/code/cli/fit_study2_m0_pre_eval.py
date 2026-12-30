@@ -56,7 +56,7 @@ def main() -> int:
         summary["calibration_scale_max"],
     )
     print("guardrail=PASS:" + summary["guardrail"])
-    print("NEXT=REVIEW_PRE_EVAL_ONLY_DO_NOT_RUN_2026_EVALUATION_YET")
+    print("NEXT=PRE_EVAL_ONLY_DO_NOT_RUN_2026_EVALUATION_YET")
     return 0
 
 

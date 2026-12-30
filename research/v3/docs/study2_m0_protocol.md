@@ -2,7 +2,7 @@
 
 Protocol ID: `v3_study2_m0_frozen_2026-10-07_r1`
 
-Gate #2 authorized M0 inference under the frozen pre-model data contract.
+M0 uses the frozen pre-model data contract.
 This document freezes M0 **before any 2026 historical-validation target is
 used**.
 
@@ -68,7 +68,7 @@ Within-date repeated states do not create additional independent-day weight.
 - Fit: 2024-01-01 through 2024-12-31 only.
 - Calibration: 2025-01-01 through 2025-12-31 only.
 - Historical validation: 2026-01-01 through 2026-10-06, untouched until the
-  implementation and pre-evaluation artifacts are reviewed and frozen.
+  implementation and pre-evaluation artifacts are frozen.
 
 No hyperparameter or feature choice may be changed in response to 2026
 performance.
@@ -101,7 +101,7 @@ Inference/uncertainty must respect date clustering.
 These metrics diagnose predictive adequacy. They do not establish executable
 economic value.
 
-## Accepted Gate #2 limitations carried forward
+## Limits of the historical data
 
 1. Historical IEM availability uses METAR `DDHHMMZ` issue time as a proxy.
    Original publication/receive latency is not reconstructed. COR reports do
@@ -124,5 +124,5 @@ These are limitations, not silently repaired data.
 - no economic screening;
 - no order lifecycle or live trading logic.
 
-After the pre-evaluation fit is reviewed, freeze/commit the M0 implementation.
-Only then run the single 2026 historical validation.
+The single 2026 historical validation requires the pre-evaluation fit and
+M0 implementation to be frozen and committed in advance.

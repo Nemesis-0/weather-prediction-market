@@ -437,8 +437,8 @@ def write_outputs(
         "market_selection_risk": "UNRESOLVED_PROSPECTIVE_ONLY",
         "guardrail": "PASS:SUPPORT_CALIBRATION_ONLY_NO_MARKET_PRICE_NO_ECONOMICS_NO_ORDERS",
         "next_boundary": (
-            "review/freeze support policy, then implement executable-price economic "
-            "kill test without changing M0/support rules"
+            "historical support and calibration analysis only. "
+            "M0 and the support rules remain fixed."
         ),
     }
     (output_dir / "support_calibration_summary.json").write_text(

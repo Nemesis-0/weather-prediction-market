@@ -1,13 +1,10 @@
-# V3 Study 1 — Independent Review Pre-Freeze Resolution
+# V3 Study 1 — Pre-freeze requirements, 2026-10-05
 
-Status: **remediation candidate; untouched evaluation has not started**.
+The two-session shakedown ended before confirmatory collection. A third
+long session was unnecessary. The remaining requirements concerned contract
+definitions, quote collection, cost calculations and the date ledger.
 
-The adversarial review returned **NOT FREEZE-READY**, while explicitly accepting
-(1) the scientific family, (2) the two-session shakedown amendment, and (3) no
-need for a third long shakedown.  The remaining blockers are implementation and
-pre-registration closure items, not a request for more strategy-result data.
-
-## Accepted blockers
+## Implementation requirements
 
 1. Same-strike YES/NO rule equality is insufficient for cross-threshold semantic
    equivalence.  The confirmatory path must fetch and archive metadata for every
@@ -24,13 +21,13 @@ pre-registration closure items, not a request for more strategy-result data.
    two-conid snapshot.  Missing, duplicate, unexpected, delayed/frozen, malformed,
    off-tick, zero-size, over-latency or stale records fail that observation.
 5. A fixed date ledger, nominal 30-second grid, abort policy and denominator are
-   required before D0 is signed.
+   required before D0 is set.
 6. Cost arithmetic must use `Decimal`, verified fees, an explicit one-tick-per-leg
    reserve, a frozen funding proxy, and deterministic cent rounding.
 7. Behavioral tests and a strategy-blind five-cycle live acceptance check must pass
    before the final freeze commit.
 
-## Caution retained from the audit
+## Limits of broker timestamps
 
 IBKR `_updated` is not documented as an exchange-synchronous timestamp for every
 BBO field.  The candidate `60s` age and `5s` pair-skew bounds are therefore
@@ -39,12 +36,11 @@ quotes or fills.  The five-cycle acceptance check is allowed to test whether
 those pre-result bounds are operationally coherent.  It must not output prices,
 basket costs, margins, opportunity flags, or candidate counts.
 
-## Current remediation stage
+## Scope before the freeze
 
-This commit may add reusable semantic/date/quote/cost/ledger primitives and the
-strategy-blind acceptance runner.  It must **not** set D0, enable the 30-date
-runner, or inspect strategy outputs.  A final freeze commit follows only after
-acceptance evidence is reviewed and all GO/NO-GO boxes are mechanically signed.
+The preparation stage covers contract metadata, dates, quotes, costs and
+the ledger. D0 remains unset, the 30-date runner stays disabled and strategy
+outputs remain unavailable until all acceptance criteria are met.
 
 ## Public terms / fee facts checked on 2026-10-05
 
@@ -52,9 +48,9 @@ The current ForecastEx Daily Temperature terms state that the scientific date is
 the **date listed in the Contract**, the source is Weather Underground, the
 minimum tick is $0.01, and last trading is 11:59 PM local time on that listed
 date.  The current published IBKR direct-client schedule lists ForecastEx broker
-commission $0.00/contract and third-party exchange fee $0.01/contract.  These
-facts are still re-verified at final freeze; account applicability is signed
-explicitly rather than inferred from shakedown data.
+commission $0.00/contract and third-party exchange fee $0.01/contract.  The
+fee assumptions require verification against the applicable schedule
+before the freeze. Shakedown quotes alone cannot establish those fees.
 
 ## 2026-10-06 strategy-blind acceptance follow-up
 
@@ -64,4 +60,4 @@ Without inspecting any strategy-result quantity, the project therefore moved
 old `_updated` age and cross-leg `_updated` skew to diagnostics-only status;
 implausibly future timestamps remain hard failures. See
 `study1_acceptance_resolution_2026-10-06.md` for the frozen rationale and the
-required second short acceptance gate.
+second five-cycle test.

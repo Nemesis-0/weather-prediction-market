@@ -104,15 +104,15 @@ If `g > 0`:
 `APPARENT_POSITIVE_CONSERVATIVE_MARGIN_GATE3_REQUIRED`.
 
 A positive row is **not** an authorization to trade and is not yet a claim of
-executable alpha. The protocol must stop for Independent Review Gate #3.
+executable alpha. The full session is retained. No further action is authorized.
 
 If a fresh session has no positive rows:
 `NO_POSITIVE_MARGIN_IN_THIS_FRESH_SESSION`.
 
 A single negative session does not by itself establish a universal
-`ECONOMIC_KILL` over all future dates/times. Continue bounded prospective
-read-only screening under the same frozen protocol unless an independently
-pre-specified stopping rule is reached.
+`ECONOMIC_KILL` over all future dates/times. The protocol permitted further
+bounded read-only screening under the same rules until a prespecified
+stopping condition was reached. This study has since closed.
 
 ## Market-selection risk
 
@@ -122,7 +122,7 @@ A weather-only probability does not automatically identify
 `P(Y | weather, selected because ask looked cheap)`.
 
 Therefore:
-- positive margin triggers Gate #3, not trading;
+- a positive margin requires stopping before any further action;
 - no post-hoc support/model retuning is allowed;
 - all screened quote rows are retained, not only favorable rows.
 

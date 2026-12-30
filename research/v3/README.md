@@ -20,7 +20,7 @@ V3's research pipeline addressed:
 2. **Market state:** broker-observed YES/NO bid/ask, available displayed size, delivery mode and observation time.
 3. **Clock semantics:** local wall and monotonic receive times, documented broker timestamps, request latency, stale or delayed feeds, and independent quote alignment.
 4. **Economic interpretation:** actual buyable asks and sizes rather than midpoints, explicit fees/reserves, and the distinction between a quote and a realized fill.
-5. **Research records** include study configurations, observation logs, checksums, daily counts, and internal review notes.
+5. **Research records** include study configurations, observation logs, checksums and daily counts.
 
 [IBKR design checklist](docs/api_capability_audit.md) · [Read-only API code](code/ibkr/) · [Public schemas](schemas/)
 

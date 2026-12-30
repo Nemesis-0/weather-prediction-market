@@ -64,7 +64,7 @@ Canonical V3 records now include:
 - [`v3/research_charter.md`](../../v3/docs/research_charter.md) - historical V3 governance charter; superseded for current status by the final domain closure.
 - [`v3/api_capability_audit.md`](../../v3/docs/api_capability_audit.md) - infrastructure audit retained for reproducibility.
 
-Pre-freeze and acceptance records document the sequence of internal checks. Original freeze hashes and current documentation hashes are recorded separately.
+The original freeze hashes and the current documentation hashes are recorded separately.
 
 ## Result and data guides
 

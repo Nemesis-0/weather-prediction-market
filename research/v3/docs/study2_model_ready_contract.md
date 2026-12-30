@@ -30,8 +30,7 @@ an unambiguous UTC instant and checked against the IEM Chicago-local
 `valid_local` value.
 
 That METAR issue timestamp is the historical point-in-time availability proxy.
-This convention, and the lack of reconstructed original receive latency, must
-be reviewed at Independent Review Gate #2.
+This convention does not reconstruct the original receive latency.
 
 Naive local time is never used as a unique key. This preserves both 01:53
 observations on fall-DST days.
@@ -74,7 +73,7 @@ Frozen before any model fit or performance inspection:
 
 Dates never cross split boundaries.
 
-If Gate #2 finds that support is scientifically insufficient, backward
+If support is insufficient, backward
 historical extension may be considered as a data-support remedy **before M0
 evaluation**. The split or census must not be changed in response to model
 performance or economic results.
@@ -85,14 +84,7 @@ Historical WU pages were retrieved after their event dates. The dataset does
 not claim to reconstruct the exact WU page vintage seen at original ForecastEx
 settlement time.
 
-This remains an explicit Gate #2 issue.
+## Before modeling
 
-## Gate boundary
-
-After this table and its QC artifacts are reviewed internally, stop.
-
-The next high-capacity review is:
-
-**INDEPENDENT REVIEW GATE #2 — HISTORICAL / MODEL-READY DATA GATE**
-
-No M0 scientific inference is authorized before Gate #2 GO.
+M0 inference requires a complete model-ready table and documented evidence
+of data quality, coverage and timing limitations.

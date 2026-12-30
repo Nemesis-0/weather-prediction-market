@@ -130,12 +130,11 @@ project demonstrated:
 Long-run shakedown completion does **not** by itself authorize confirmatory
 evaluation. Before final freeze the project still requires:
 
-- a reviewed cross-threshold settlement-semantics rule, not merely a same-strike
+- a cross-threshold settlement-semantics rule, not merely a same-strike
   YES/NO rule-pair check;
 - an explicit event-date mapping that does not treat broker expiration labels as
   the scientific event date;
-- frozen universe/session/cadence/cost/gap/selection rules;
-- one narrow adversarial pre-registration review.
+- frozen universe/session/cadence/cost/gap/selection rules.
 
 The current candidate is documented in
 [`study1_operational_freeze_candidate.md`](study1_operational_freeze_candidate.md).

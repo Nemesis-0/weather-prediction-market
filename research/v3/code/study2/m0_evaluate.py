@@ -522,7 +522,7 @@ def evaluate_once(
             "historical validation ends 2026-10-06",
         ],
         "guardrail": "ONE_SHOT_HISTORICAL_VALIDATION_ONLY_NO_RETUNING_NO_ECONOMICS_NO_ORDERS",
-        "next_boundary": "interpret frozen M0 validation without retuning; then perform support/calibration review before economic kill test",
+        "next_boundary": "historical M0 validation only. No retuning or economic action.",
     }
     (output_dir / "validation_summary.json").write_text(
         json.dumps(summary, indent=2, sort_keys=True) + "\n",

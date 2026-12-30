@@ -2,7 +2,7 @@
 
 Status: **pre-freeze operational amendment; untouched evaluation has not started**.
 
-## Evidence reviewed
+## First five-cycle test
 
 The first live five-cycle acceptance run on 2026-10-06 completed the fixed
 NYC/Chicago/Denver event-date ladders and all 160 planned same-request adjacent-
@@ -58,7 +58,7 @@ passes only if every planned pair request is attempted and there are zero
 structural failures. Quote-unavailable observations are retained as observed
 missingness and cannot create a qualifying basket.
 
-## Next gate
+## Criteria for the second five-cycle test
 
 Run one more five-cycle strategy-blind live acceptance under this amended
 interpretation. Do not compute or inspect basket costs, margins, opportunity

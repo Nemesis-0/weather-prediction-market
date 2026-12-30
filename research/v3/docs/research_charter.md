@@ -97,7 +97,7 @@ Study 1 selected **structural consistency across nested daily-high temperature
 thresholds** and completed strategy-blind shakedown, remediation, acceptance,
 and final pre-D0 freezing. Confirmatory collection never started.
 
-Following the 2026-10-06 strategic review, Study 1 is **DEFERRED PRE-D0**.
+As of 2026-10-06, Study 1 is **DEFERRED PRE-D0**.
 Its frozen protocol, configuration, implementation, accepted provenance, and
 former 2026-10-07 through 2026-11-05 schedule remain preserved as historical
 records. They are not the current operating schedule. The exact pre-deferral
@@ -282,23 +282,19 @@ latency, slippage, and PnL — not to maximize profit.
 
 No leverage / borrowed funds should be used for V3 validation.
 
-## 9. Adversarial review checkpoints
+## 9. Study design and validation
 
-### Review A — architecture review before prospective strategy inspection
+### Study selection
 
-Completed after the API/data capability audit and before any V3 prospective
-basket-cost, opportunity, alpha, or PnL inspection.
+The API and data constraints led to the choice of structural cross-threshold
+consistency for Study 1. Selection preceded inspection of prospective basket
+costs, opportunities, alpha or PnL. The design requires executable asks and
+sizes, conservative costs, explicit settlement rules, a strategy-blind
+shakedown and untouched prospective evaluation.
 
-This review selected structural cross-threshold consistency as Study 1 and
-required executable asks/sizes, conservative costs, explicit settlement
-semantics, strategy-blind shakedown, and untouched prospective evaluation.
+### Requirements before confirmatory evaluation
 
-### Review B — narrow pre-registration audit before untouched evaluation
-
-After shakedown and after the operational-freeze candidate is written, conduct
-one narrow adversarial review before confirmatory evaluation begins.
-
-Its purpose is to attack:
+The operational protocol must specify how it addresses the following issues.
 
 - settlement/event-date mapping;
 - cross-threshold semantic equivalence;
@@ -309,16 +305,16 @@ Its purpose is to attack:
 - fee/slippage/funding treatment;
 - gap/abort/missed-date handling;
 - date-level dependence and inference;
-- degrees of freedom that could permit post-result rescue;
-- fake execution claims.
+- degrees of freedom that could allow changes after results are known;
+- evidence required to infer execution from quotes.
 
-This review may correct protocol defects **before** the final freeze. It may not
-use prospective strategy results to optimize the protocol.
+Protocol defects may be corrected before the final freeze without using
+prospective strategy results to optimize the design.
 
-### Review C — kill audit only after apparent positive executable evidence
+### Limits on interpreting positive results
 
-If the frozen prospective study later appears positive and real-money expansion
-is being considered, conduct a separate audit designed to kill the result via:
+Before any expansion, an apparent positive result in the frozen prospective
+study would require evidence against the following alternative explanations.
 
 - timestamp leakage;
 - look-ahead bias;
@@ -378,9 +374,10 @@ The target is a positive edge that is:
 
 **prospective + point-in-time valid + executable + after-cost + repeatable + controlled-risk**.
 
-The intended progression is:
-
-`API/Data Audit → Architecture Review → Strategy-Blind Collector/Shakedown → Pre-Registration Freeze Audit → Untouched Prospective Evaluation + Shadow Decisions → Micro-Live Validation if Warranted → Positive-Result Kill Audit → Only Then Consider Scaling`
+The planned sequence was to establish data availability, choose a design,
+test collection without viewing strategy outputs, freeze the protocol and
+evaluate prospective observations. Any later live validation or expansion
+would depend on the evidence and risk limits above.
 
 Canonical principle:
 

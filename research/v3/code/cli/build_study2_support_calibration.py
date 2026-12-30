@@ -62,7 +62,7 @@ def main() -> int:
     for x in summary["unsupported_calibration_cells"]:
         print(" ", x)
     print("guardrail=" + summary["guardrail"])
-    print("NEXT=REVIEW_AND_FREEZE_BEFORE_EXECUTABLE_ECONOMIC_KILL_TEST")
+    print("NEXT=SUPPORT_CALIBRATION_ONLY_HISTORICAL_STUDY_CLOSED")
     return 0
 
 

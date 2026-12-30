@@ -4,10 +4,9 @@ This module evaluates EVERY fresh displayed executable ask in a read-only
 Study 2 capture session. It does not place orders, size positions, retune M0,
 retune support rules, or select only favorable rows.
 
-Positive conservative margin is only an *apparently positive candidate* and
-requires Independent Review Gate #3 before any shadow/freeze progression. A session with
-no positive rows is not by itself a universal ECONOMIC_KILL across all future
-market states.
+A positive margin is a candidate observation only. The protocol stops before
+any further action. One session without positive margins does not establish
+the result for other market states. This historical study has closed.
 """
 
 from __future__ import annotations
@@ -683,13 +682,13 @@ def screen_session(
         session_decision = "APPARENT_POSITIVE_CONSERVATIVE_MARGIN_GATE3_REQUIRED"
         next_boundary = (
             "STOP. Do not shadow-retune, build order lifecycle, or trade. "
-            "Package the first positive candidate(s) for Independent Review Gate #3."
+            "Positive margins are unconfirmed. This historical study is closed."
         )
     else:
         session_decision = "NO_POSITIVE_MARGIN_IN_THIS_FRESH_SESSION"
         next_boundary = (
-            "No Gate #3 trigger in this session. Continue bounded prospective "
-            "read-only screening under the same frozen protocol; do not retune."
+            "No positive margin in this session. This historical study is closed. "
+            "Do not retune or trade."
         )
 
     summary = {

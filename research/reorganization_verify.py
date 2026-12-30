@@ -5,25 +5,69 @@ import hashlib
 import json
 import re
 import sys
+from urllib.parse import unquote
 
 H22 = 'research/v2/docs/v2_h2_2_residual_assimilation_protocol.md'
-H22_CONTENT = '8b3ca498d52ce95a305dcf2b0917fcba22431e8de2ad54bead7160b663662957'
+H22_CONTENT = '154f46cb813ced4fb72b00a0de3de68611a5cc94dc4fb6302681694afeac5183'
+LEDGER_SHA256 = 'f304953bb8c1b141a4aa48bed648648c563b30f5ec21239600d7dfcdf9553a23'
+PROTOCOL_SHA256 = '111636930c3c97feb9c846bfb5125cba2580a86b106b28dc8616041468797fb0'
+# Resolve relocated notes by the original digests in the pinned migration ledger.
+PUBLICATION_MOVES = {
+    'e1813fd5e0631f2e8bbc298a27d79e08c1b28213c6155b92e71b9773d50750ba':
+        'research/v3/docs/study1_protocol_fixes_2026-10-06.md',
+    'c2a185cdfa0ffd05898c8d6b92f6bdbeea555b140b3db7a7813be835cd51c4e4':
+        'research/v3/docs/study1_input_validation_2026-10-06.md',
+    'c01b0f44ebeb4a7a947ab4d73ff513240c3dd404bdaaa91e9edff5a11675fda2':
+        'research/v3/docs/study1_prefreeze_requirements_2026-10-05.md',
+}
 PUBLICATION_ALLOWLIST = frozenset({
-    H22,
-    'README.md',
     'DATA_POLICY.md',
+    'README.md',
     'research/README.md',
-    'research/v1/README.md',
-    'research/v2/README.md',
-    'research/v3/README.md',
-    'research/v3/docs/README.md',
-    'research/shared/README.md',
-    'research/shared/docs/historical_documentation_guide.md',
-    'research/shared/docs/research_protocol.md',
-    'research/shared/code/market/history_census.py',
-    'research/shared/code/weather/backfill_nbm.py',
     'research/REORGANIZATION.md',
     'research/reorganization_verify.py',
+    'research/shared/README.md',
+    'research/shared/code/market/history_census.py',
+    'research/shared/code/weather/backfill_nbm.py',
+    'research/shared/docs/historical_documentation_guide.md',
+    'research/shared/docs/research_protocol.md',
+    'research/v1/README.md',
+    'research/v1/docs/v1_final_corrected_closure.md',
+    'research/v1/docs/v1_source_timing_correction_protocol.md',
+    'research/v1/results/final/README.md',
+    'research/v1/results/final/V1_FINAL_CLOSURE.md',
+    'research/v1/results/final/V1_FINAL_MANIFEST.txt',
+    'research/v2/README.md',
+    H22,
+    'research/v2/docs/v2_hypothesis_design.md',
+    'research/v2/results/final/V2_FINAL_CLOSURE.md',
+    'research/v3/README.md',
+    'research/v3/code/cli/build_study2_support_calibration.py',
+    'research/v3/code/cli/fit_study2_m0_pre_eval.py',
+    'research/v3/code/study2/economic_kill.py',
+    'research/v3/code/study2/m0_evaluate.py',
+    'research/v3/code/study2/support_calibration.py',
+    'research/v3/configs/study1_reorg_runtime_manifest.json',
+    'research/v3/docs/README.md',
+    'research/v3/docs/research_charter.md',
+    'research/v3/docs/study1_acceptance_pass_2026-10-06.md',
+    'research/v3/docs/study1_acceptance_resolution_2026-10-06.md',
+    'research/v3/docs/study1_final_frozen_protocol.md',
+    'research/v3/docs/study1_input_validation_2026-10-06.md',
+    'research/v3/docs/study1_operational_freeze_candidate.md',
+    'research/v3/docs/study1_prefreeze_requirements_2026-10-05.md',
+    'research/v3/docs/study1_protocol_fixes_2026-10-06.md',
+    'research/v3/docs/study1_shakedown_amendment_2026-10-05.md',
+    'research/v3/docs/study1_structural_consistency_pre_freeze.md',
+    'research/v3/docs/study2_closure.md',
+    'research/v3/docs/study2_economic_kill_contract.md',
+    'research/v3/docs/study2_historical_backfill_contract.md',
+    'research/v3/docs/study2_kmdw_pre_freeze_feasibility.md',
+    'research/v3/docs/study2_m0_evaluation_contract.md',
+    'research/v3/docs/study2_m0_protocol.md',
+    'research/v3/docs/study2_model_ready_contract.md',
+    'research/v3/docs/study2_support_calibration_contract.md',
+    'research/v3/docs/weather_alpha_domain_closure_20261008.md',
 })
 
 
@@ -32,7 +76,10 @@ def digest(data: bytes) -> str:
 
 
 def verify(root: Path) -> None:
-    d = json.loads((root / 'research/migration_ledger.json').read_text())
+    ledger = (root / 'research/migration_ledger.json').read_bytes()
+    if digest(ledger) != LEDGER_SHA256:
+        raise RuntimeError('Historical migration ledger changed')
+    d = json.loads(ledger)
     if d['original_file_count'] != len(d['files']) or len(d['files']) != 215:
         raise RuntimeError('Invalid migration ledger inventory')
 
@@ -41,18 +88,25 @@ def verify(root: Path) -> None:
     known = set(originals) | set(extras)
 
     publication_path = root / 'research/public_documentation_manifest.json'
-    overrides = {}
-    if publication_path.is_file():
-        publication = json.loads(publication_path.read_text(encoding='utf-8'))
-        if publication.get('baseline_commit') != '74f672b':
-            raise RuntimeError('Unexpected public-documentation baseline')
-        overrides = publication.get('updated_files', {})
-        if set(overrides) != PUBLICATION_ALLOWLIST:
-            raise RuntimeError('Public documentation manifest not limited to approved files')
-        if not set(overrides).issubset(known):
-            raise RuntimeError('Publication manifest names an unknown migrated path')
+    publication = json.loads(publication_path.read_text(encoding='utf-8'))
+    if publication.get('baseline_commit') != '74f672b':
+        raise RuntimeError('Unexpected public-documentation baseline')
+    overrides = publication.get('updated_files', {})
+    if set(overrides) != PUBLICATION_ALLOWLIST:
+        raise RuntimeError('Unexpected set of publication updates')
+    moves = {path: PUBLICATION_MOVES[rec['new_sha256']]
+             for path, rec in originals.items() if rec['new_sha256'] in PUBLICATION_MOVES}
+    renamed = set(moves.values())
+    if (len(moves) != len(PUBLICATION_MOVES) or len(renamed) != len(moves)
+            or renamed & known or not renamed <= set(overrides)
+            or not set(overrides) <= ((known - set(moves)) | renamed)):
+        raise RuntimeError('Invalid mapping of published paths')
+    for old in moves:
+        if (root / old).exists():
+            raise RuntimeError(f'Duplicate historical path: {old}')
 
     def check(path: str, historical_hash: str, historical_length: int):
+        path = moves.get(path, path)
         data = (root / path).read_bytes()
         x = overrides.get(path)
         if x:
@@ -64,11 +118,15 @@ def verify(root: Path) -> None:
         if digest(data) != expected_hash or len(data) != expected_length:
             raise RuntimeError(f'File integrity mismatch: {path}')
 
-    # The archived H2.2 protocol and this edition differ only in a section heading.
+    # Only the status sentence and a heading differ from the archived H2.2 text.
     lines = (root / H22).read_bytes().splitlines(keepends=True)
-    if (lines[335:336] != [b'# Final pre-result additions\n']
-            or digest(b''.join(lines[:335] + lines[336:])) != H22_CONTENT):
+    if (lines[7:8] != [b'result.\n']
+            or lines[335:336] != [b'# Final pre-result additions\n']
+            or digest(b''.join(lines[:7] + lines[8:335] + lines[336:])) != H22_CONTENT):
         raise RuntimeError('H2.2 specification differs from the archived body')
+    protocol = root / 'research/v3/docs/study1_final_frozen_protocol.md'
+    if digest(protocol.read_bytes()) != PROTOCOL_SHA256:
+        raise RuntimeError('Unexpected public Study 1 protocol')
 
     unchanged = 0
     for old, rec in d['files'].items():
@@ -95,12 +153,20 @@ def verify(root: Path) -> None:
         if 'research' not in p.parts and p.name not in ('README.md', 'DATA_POLICY.md'):
             continue
         for m in re.finditer(r'\]\(([^)]+)\)', p.read_text(encoding='utf-8')):
-            s = m.group(1).split('#')[0].split('?')[0]
-            if not s or s.startswith(('https://', 'http://', 'mailto:', '/', '#', 'data:')):
+            link = m.group(1)
+            if link.startswith(('https://', 'http://', 'mailto:', '/', 'data:')):
                 continue
+            path, _, fragment = link.partition('#')
+            path = unquote(path.split('?')[0])
+            target = p.parent / path if path else p
+            if not target.exists():
+                raise RuntimeError(f'BROKEN LINK: {p.relative_to(root)} -> {link}')
+            if fragment and target.suffix == '.md':
+                headings = re.findall(r'^#{1,6}\s+(.+)$', target.read_text(encoding='utf-8'), re.M)
+                ids = {re.sub(r'[^\w -]', '', h.strip().lower()).replace(' ', '-') for h in headings}
+                if unquote(fragment) not in ids:
+                    raise RuntimeError(f'BROKEN ANCHOR: {p.relative_to(root)} -> {link}')
             links += 1
-            if not (p.parent / s).exists():
-                raise RuntimeError(f'BROKEN LINK: {p.relative_to(root)} -> {s}')
 
     sys.path.insert(0, str(root))
     from research.v3.code.study1.frozen import verify_freeze_manifest

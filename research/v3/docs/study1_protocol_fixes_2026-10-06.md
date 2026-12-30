@@ -1,19 +1,14 @@
-# V3 Study 1 — Independent Review Final GO/NO-GO Resolution
+# V3 Study 1 — Protocol fixes, 2026-10-06
 
-Status: **required pre-freeze implementation repairs completed in this freeze candidate; confirmatory collection has not started**.
-
-The final adversarial gate returned **GO WITH REQUIRED PRE-FREEZE CHANGES** and
-accepted the scientific family, fixed three-city universe, 30 consecutive
-calendar dates, 09:00–17:00 America/New_York window, 30-second cadence,
-two-poll revalidation, date-level endpoint, current conservative cost model,
-health thresholds, and D0 = 2026-10-07 provided the implementation defects
-below were corrected before the first session.
+Three implementation defects were corrected before confirmatory collection.
+The design retained three cities, 30 consecutive dates, the 09:00–17:00
+America/New_York window, 30-second cadence, two-poll revalidation,
+date-level endpoint, cost model and health thresholds. The first session
+on 2026-10-07 remained conditional on completing the preparations below.
 
 No strategy-result quantity was inspected while making these repairs.
 
-## Fatal blocker 1 — semantic validation was not fully fail closed
-
-Repair:
+## Contract semantics
 
 - every listed contract is now fetched and its question must be strictly
   parseable before it can be classified as TARGET_EVENT_DATE or OTHER_EVENT_DATE;
@@ -26,15 +21,13 @@ Repair:
   exactly $0.01;
 - cross-threshold semantic fingerprints must remain identical except threshold;
 - the audited ForecastEx Daily Temperature Terms PDF is committed at
-  `docs/v3/legal/DailyTemperatureTermsandConditions_2026-10-06.pdf` with SHA256
+  `research/v3/docs/legal/DailyTemperatureTermsandConditions_2026-10-06.pdf` with SHA256
   `226826cb5d64cddc52c86b99a2e908f25ba48aa431f6c9ffe2c30e55731db511`;
 - each daily run re-downloads the contract terms URL and requires the same frozen
   hash. A verified terms-version or semantic mismatch is `STUDY_BLOCKER`, not an
   ordinary market zero.
 
-## Fatal blocker 2 — ordinary quote missingness could hide hard integrity errors
-
-Repair:
+## Quote integrity when asks are missing
 
 - response shape/conids, both-leg real-time delivery, both-leg broker timestamp
   schema and future-time bounds are validated before ask/size availability;
@@ -46,9 +39,7 @@ Repair:
 - `_updated` must be a valid millisecond epoch at or after 2000-01-01 and may not
   be implausibly in the future; old age and cross-leg skew remain diagnostics only.
 
-## Fatal blocker 3 — session/input completeness was insufficiently enforced
-
-Repair:
+## Session and input completeness
 
 - each pair request and eligible response must occur before the frozen 17:00 ET
   end-exclusive boundary;
@@ -74,8 +65,8 @@ payout/tick mismatch, missing-ask masking delayed second leg, zero/one ask,
 zero broker epoch, terms hash mismatch, structural-slot revalidation and sealed
 input/session-integrity failure paths.
 
-The installer must run the complete V3 test suite from the actual `b698f85`
-parent before the freeze is committed.
+The freeze requires a complete V3 test run on the corrected candidate
+based on parent `b698f85`.
 
 ## D0 rule
 

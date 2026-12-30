@@ -2,7 +2,7 @@
 
 > **Historical-status note (2026-10-08):** This document is the preserved
 > pre-freeze feasibility record. The current observation-only M0 route later
-> reached Gate #3 and was **CLOSED / ECONOMIC KILL**. See
+> closed after the first eligible economic screen. See
 > [`study2_closure.md`](study2_closure.md). The status block below is retained
 > as the state that existed when this document governed the study.
 
