@@ -90,4 +90,19 @@ The evaluation covers 15 dates in three cities. Its findings apply to this forec
 
 Full historical reconstruction requires untracked raw inputs under `data/` and local outputs under `results/` at the repository root. The [data policy](../../DATA_POLICY.md) describes the limits of the public archive.
 
+### Rebuild the corrected tables
+
+From the repository root, run `python -m research.v1.rebuild_corrected` with
+`market_panel_preclose.csv` and the corrected `weather_panel_primary.csv` in
+`data/processed/`. These inputs are not distributed. The [rebuild script](rebuild_corrected.py)
+uses a temporary directory and writes the five comparison files to
+`results/corrected_historical/final/`, leaving the published tables untouched.
+
+The [master builder](../shared/code/market/build_modeling_master.py) assigns all three cities
+to development through September 13, 2026 (93 city-days) and to evaluation from
+September 14 through 28 (45 city-days). It carries the timing fields into both tables.
+The export labels the same 15 dates `corrected_historical_evaluation` in the economic
+tables. The original calculations use `historical_holdout` internally.
+Run `python -m pytest -q research/v1/tests` to test the split and export with synthetic inputs.
+
 [← Project overview](../../README.md) · [Research index](../README.md)

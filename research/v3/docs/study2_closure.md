@@ -40,7 +40,7 @@ The largest apparent candidate was:
 - reported margin: $0.6598210499699585 per contract.
 
 The screen omitted information already available from the settlement source.
-Before the largest candidate quote,before the largest candidate quote, the same-day KMDW WU Daily Observations page
+Before the largest candidate quote, the same-day KMDW WU Daily Observations page
 had already displayed 79°F observations. For a contract whose YES event is
 final daily maximum > 78°F, the current M0 still assigned a low YES probability
 because it did not condition on the already-observed WU settlement-source state.

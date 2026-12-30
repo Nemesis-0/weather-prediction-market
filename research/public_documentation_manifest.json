@@ -1,7 +1,7 @@
 {
   "baseline_commit": "74f672b",
   "schema_version": 1,
-  "scope": "Public documentation, status messages, path mappings and integrity checks since the November 2026 reorganization.",
+  "scope": "Public documentation, V1 table reconstruction, path mappings and integrity checks since the November 2026 reorganization.",
   "updated_files": {
     "DATA_POLICY.md": {
       "current_bytes": 4177,
@@ -10,8 +10,8 @@
       "migration_sha256": "5ef7312f95e868cc024e9e075ffdfb743e7e4f703a1637e41349a1451cc74624"
     },
     "README.md": {
-      "current_bytes": 5371,
-      "current_sha256": "f0aa51be1baaecb8bfa90a40552a750085f373582d2d96295a06be881640bd6e",
+      "current_bytes": 5361,
+      "current_sha256": "dc4819ebcf90eaf54071cc1f9e60b70f484790ea1c16404535e0938b3e1982ce",
       "migration_bytes": 2739,
       "migration_sha256": "b4e03ffcb4e6cfd1f3b14e1567d65aabc2069f68653d9391886376d779b836d3"
     },
@@ -28,8 +28,8 @@
       "migration_sha256": "57ba3b36d7aed1b9cb2c40519731acd29e9bb53963274eaa6cfc4f8d7a967c6f"
     },
     "research/reorganization_verify.py": {
-      "current_bytes": 9121,
-      "current_sha256": "10a82f09d9915846377669bc63203c9cfcc208d460282fb7408e2bed818bfd76",
+      "current_bytes": 9237,
+      "current_sha256": "550ac1eb2cf9ff0c48286bbf128641e4ed231fa20a30ed1e4da4b63664dba8c6",
       "migration_bytes": 2455,
       "migration_sha256": "dd652860bcec6ac4df88534b79042dbe55d1322aeff561023abcae002e5c14fa"
     },
@@ -38,6 +38,12 @@
       "current_sha256": "ba6e2df3acb5c8d42f4a0c081b78f35ed5b7a28efc8ff596438fe44f9342ffe9",
       "migration_bytes": 398,
       "migration_sha256": "076e7c99f93e025082db144cf855a3d643093b7b926050e4ab5b1a46abf39895"
+    },
+    "research/shared/code/market/build_modeling_master.py": {
+      "current_bytes": 20114,
+      "current_sha256": "5c3d1950c983e62c303380d0c2378ff2ddcdac5cfcb8d77d93188d68a694f0be",
+      "migration_bytes": 18315,
+      "migration_sha256": "6294d928e2c4ccbcdbfcbdf1f3ddb9c8dd11eb2e360b4329cd25b6d7ede41244"
     },
     "research/shared/code/market/history_census.py": {
       "current_bytes": 7375,
@@ -70,10 +76,16 @@
       "migration_sha256": "33bd120a4f3e584feacf70aaecae65be8db8b6603e9bdb79e8f6a4c4c12306ee"
     },
     "research/v1/README.md": {
-      "current_bytes": 5868,
-      "current_sha256": "6d051116f5696853e9473803edc0280f6c4c167c61a28c52a04ef58733d6283f",
+      "current_bytes": 6814,
+      "current_sha256": "155295ed0813795e5021cf1458cbab6f4199d1b9d744b706755da90cb6ab2457",
       "migration_bytes": 720,
       "migration_sha256": "f9dde43d812ca5598e5b3fe88c6435e6994059d0f770b86797685ad72ce3f1c1"
+    },
+    "research/v1/code/audit/v1_point_in_time_audit.py": {
+      "current_bytes": 40165,
+      "current_sha256": "94779b580d461fb965a498d71614ca2a217dbee58e77c0daaab30b517848ac0c",
+      "migration_bytes": 40543,
+      "migration_sha256": "1c739f52a1b1ec9fe29f698a5945546731c202efd4b8d29ae70dd035b9300c52"
     },
     "research/v1/docs/v1_final_corrected_closure.md": {
       "current_bytes": 3519,
@@ -238,8 +250,8 @@
       "migration_sha256": "173ef5c09a0039381f3820d39a958cfd879f72c0dd78f6acac2f5ebefcfb62d3"
     },
     "research/v3/docs/study2_closure.md": {
-      "current_bytes": 4036,
-      "current_sha256": "303f2f0be0f6b798c67f37b5af068d2b613c983e9d36f4331a4417a9db0b602e",
+      "current_bytes": 4001,
+      "current_sha256": "7e8d268154331d0ee4dc651c0f02f3a3a613c7664f875af53e2000ebf88bfe50",
       "migration_bytes": 4408,
       "migration_sha256": "2105d81c8e4c61d7fd88b6d8caa9121e3fcf1c82fd149d3b6bec0589aeda2529"
     },

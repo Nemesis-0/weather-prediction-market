@@ -35,9 +35,7 @@ MASTER_LONG_PATH = Path(
 )
 
 OUTDIR = Path("results/audit")
-DOC_PATH = Path(
-    "research/v1/docs/v1_point_in_time_implementation_audit.md"
-)
+DOC_PATH = OUTDIR / "v1_point_in_time_implementation_audit.md"
 
 PRIMARY_DECISION_HOUR = 10
 AVAILABILITY_LAG_MINUTES = 60
@@ -1264,7 +1262,7 @@ def main():
             "research/shared/code/market/build_modeling_master.py"
         ),
         Path(
-            "research/v1/code/modeling/build_model_features.py"
+            "research/shared/code/modeling/build_model_features.py"
         ),
     ]
 
@@ -1522,7 +1520,7 @@ def main():
             ),
             (
                 "- Predictive feature dataset construction: "
-                "`research/v1/code/modeling/build_model_features.py` — "
+                "`research/shared/code/modeling/build_model_features.py` — "
                 "`bucket_mass()` and `main()`."
             ),
             "",
@@ -1700,25 +1698,8 @@ def main():
     )
     print("=" * 80)
 
-    print(
-        "\nFull report:"
-    )
-    print(
-        "  research/v1/docs/v1_point_in_time_implementation_audit.md"
-    )
-
-    print(
-        "\nRow-level evidence:"
-    )
-    print(
-        "  research/v1/results/audits/v1_weather_point_in_time_rows.csv"
-    )
-    print(
-        "  research/v1/results/audits/v1_market_point_in_time_rows.csv"
-    )
-    print(
-        "  research/v1/results/audits/v1_market_quote_alignment_rows.csv"
-    )
+    print(f"\nFull report: {DOC_PATH}")
+    print(f"Row-level evidence: {OUTDIR}")
 
 
 if __name__ == "__main__":

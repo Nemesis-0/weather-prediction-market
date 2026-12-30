@@ -67,6 +67,44 @@ def parse_bucket(label: str):
     return np.nan, np.nan, np.nan
 
 
+def attach_history(events, contracts, weather):
+    """Use the local calendar in V1's historical development protocol."""
+    key = ["city", "event_date_local"]
+    dates = pd.date_range("2026-08-14", "2026-09-28").strftime("%Y-%m-%d")
+    calendar = pd.MultiIndex.from_product(
+        [["Chicago", "Denver", "NYC"], dates], names=key
+    )
+    for panel in (weather, events):
+        if not pd.MultiIndex.from_frame(panel[key]).sort_values().equals(calendar):
+            raise ValueError("Expected one row per V1 city and local date")
+    counts = contracts.groupby(key)["market_ticker"].nunique().reindex(calendar)
+    if len(contracts) != 6 * len(calendar) or not counts.eq(6).all():
+        raise ValueError("Expected six contracts per V1 city-day")
+
+    history = weather[key].copy()
+    history["historical_split"] = np.where(
+        history["event_date_local"] <= "2026-09-13",
+        "development",
+        "historical_holdout",
+    )
+    # The original panel predates the source-timing audit.
+    timing = [
+        "source_available_at_utc", "source_release_lag_minutes",
+        "source_availability_margin_minutes", "source_available_before_decision",
+        "availability_provenance", "v1_timing_corrected",
+        "original_cycle_time_utc", "original_txn", "original_xnd",
+    ]
+    if set(timing).intersection(weather.columns):
+        if not set(timing).issubset(weather.columns) or weather[timing].isna().any().any():
+            raise ValueError("Incomplete V1 weather timing metadata")
+        history[timing] = weather[timing]
+
+    return (
+        events.merge(history, on=key, how="left", validate="one_to_one"),
+        contracts.merge(history, on=key, how="left", validate="many_to_one"),
+    )
+
+
 def main():
     market = pd.read_csv(MARKET_PATH)
     weather = pd.read_csv(WEATHER_PATH)
@@ -600,6 +638,8 @@ def main():
             "city",
         ]
     )
+
+    event_level, master = attach_history(event_level, master, weather)
 
     # ---------------------------------------------------------
     # Save

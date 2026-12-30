@@ -22,7 +22,7 @@ The fitted market model already had higher log loss than normalized prices (1.01
 
 The later-window response estimate was β = −0.0281 (95% block bootstrap interval −0.0728 to +0.0336). Hourly prices and an archive timestamp used as a release proxy limit the timing resolution. The earlier window used 196 revisions.
 
-In Chicago, both the station feed and the settlement page had reached 79°F. At the first poll, the model still assigned only a 17.57% probability to a final high above 78°F. It allowed the settlement high to fall below the station reading because the two feeds can differ. The model lacked the high already shown on the settlement page, which had resolved that threshold. The two remaining positive margins after costs do not establish a profitable trade.
+In Chicago, both the station feed and the settlement page had reached 79°F. At the first poll, the model still assigned only a 17.57% probability to a final high above 78°F. It allowed the settlement high to fall below the station reading because the two feeds can differ. The model omitted the running high on the settlement page, which already exceeded 78°F. The two remaining positive margins after costs do not establish a profitable trade.
 
 ## When does the temperature model beat a simple forecast?
 
