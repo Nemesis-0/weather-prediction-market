@@ -41,7 +41,7 @@ that document the specification history.
 
 Canonical timing and implementation audits remain under:
 
-- [`audit/`](../../v2/results/feasibility)
+- [`audits/`](../../v1/results/audits/)
 
 ## Excluded working outputs
 

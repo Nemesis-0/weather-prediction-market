@@ -30,6 +30,7 @@ PUBLICATION_ALLOWLIST = frozenset({
     'research/shared/code/market/history_census.py',
     'research/shared/code/weather/backfill_nbm.py',
     'research/shared/docs/historical_documentation_guide.md',
+    'research/shared/docs/historical_results_guide.md',
     'research/shared/docs/research_protocol.md',
     'research/v1/README.md',
     'research/v1/docs/v1_final_corrected_closure.md',

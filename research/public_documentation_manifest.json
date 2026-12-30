@@ -28,8 +28,8 @@
       "migration_sha256": "57ba3b36d7aed1b9cb2c40519731acd29e9bb53963274eaa6cfc4f8d7a967c6f"
     },
     "research/reorganization_verify.py": {
-      "current_bytes": 9065,
-      "current_sha256": "ec3a27fdff72bac1ce1ec3951a1bc0e84a391c8988fe8ef525ef1039e97bda6d",
+      "current_bytes": 9121,
+      "current_sha256": "10a82f09d9915846377669bc63203c9cfcc208d460282fb7408e2bed818bfd76",
       "migration_bytes": 2455,
       "migration_sha256": "dd652860bcec6ac4df88534b79042dbe55d1322aeff561023abcae002e5c14fa"
     },
@@ -56,6 +56,12 @@
       "current_sha256": "7a4499083959f3f5cadc268f3d6e2147f383b7c04c94a45e9c87eeafa74a2874",
       "migration_bytes": 5129,
       "migration_sha256": "0bc3fcaa136ba9c277be58bb2af889b58b51834aa1afb152d25459be54fcd056"
+    },
+    "research/shared/docs/historical_results_guide.md": {
+      "current_bytes": 3639,
+      "current_sha256": "3fc32b97f4b6f99a1161c599cd681df6c55311e0ea3bcf988cfc5aeb5c86fff2",
+      "migration_bytes": 3642,
+      "migration_sha256": "e249e3af8565bba935dd616cb1fda6f57ae0598cc69e6ca267bad0c28c0b242d"
     },
     "research/shared/docs/research_protocol.md": {
       "current_bytes": 12048,
